@@ -44,13 +44,25 @@
     imageInput.addEventListener('change', (e) => {
       const file = e.target.files[0];
       if (!file) return;
-      mimeType = file.type;
       const reader = new FileReader();
       reader.onload = () => {
-        preview.src = reader.result;
-        preview.style.display = 'inline-block';
-        imageBase64 = reader.result.split(',')[1];
-        generateBtn.disabled = false;
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          const maxW = 1200;
+          const scale = Math.min(1, maxW / img.width);
+          canvas.width = img.width * scale;
+          canvas.height = img.height * scale;
+          canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+
+          const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.8);
+          preview.src = compressedDataUrl;
+          preview.style.display = 'inline-block';
+          imageBase64 = compressedDataUrl.split(',')[1];
+          mimeType = 'image/jpeg';
+          generateBtn.disabled = false;
+        };
+        img.src = reader.result;
       };
       reader.readAsDataURL(file);
     });
@@ -67,8 +79,13 @@
           body: JSON.stringify({ imageBase64, mimeType })
         });
         const qaList = await res.json();
-        status.textContent = 'Tap any card to reveal the answer:';
 
+        if (!res.ok || !Array.isArray(qaList)) {
+          status.textContent = 'Error: ' + (qaList.error || qaList.details || JSON.stringify(qaList));
+          return;
+        }
+
+        status.textContent = 'Tap any card to reveal the answer:';
         qaList.forEach(item => {
           const card = document.createElement('div');
           card.className = 'card';
@@ -77,7 +94,7 @@
           results.appendChild(card);
         });
       } catch (err) {
-        status.textContent = 'Error generating Q&A. Check your API key or try a smaller image.';
+        status.textContent = 'Error: ' + err.message;
       } finally {
         generateBtn.disabled = false;
       }
