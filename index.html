@@ -615,7 +615,74 @@
       wrap.appendChild(learnBtn);
       return wrap;
     }
+    async function downloadTestAsPdf(btn) {
+      const pdfElement = document.getElementById('pdfContent');
+      if (!pdfElement) return;
+      const originalText = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = 'Generating PDF...';
 
+      // Scroll to top so html2canvas doesn't push Page 1 down
+      window.scrollTo(0, 0);
+
+      const safeTitle = (currentDeck?.title || 'Study_Easier_Test').replace(/[^a-zA-Z0-9\u0600-\u06FF_-]+/g, '_');
+
+      const opt = {
+        margin: [14, 12, 16, 12],
+        filename: `${safeTitle}.pdf`,
+        image: { type: 'jpeg', quality: 0.98 },
+        html2canvas: {
+          scale: 2,
+          useCORS: true,
+          scrollY: 0,
+          backgroundColor: '#ffffff'
+        },
+        jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
+        pagebreak: { mode: ['avoid-all', 'css', 'legacy'] }
+      };
+
+      try {
+        const worker = html2pdf().set(opt).from(pdfElement).toPdf();
+        const pdf = await worker.get('pdf');
+        const totalPages = pdf.internal.getNumberOfPages();
+        const pageWidth = pdf.internal.pageSize.getWidth();
+        const pageHeight = pdf.internal.pageSize.getHeight();
+
+        for (let i = 1; i <= totalPages; i++) {
+          pdf.setPage(i);
+
+          // Faint transparent watermark (never blocks questions/answers)
+          pdf.saveGraphicsState();
+          pdf.setGState(new pdf.GState({ opacity: 0.08 }));
+          pdf.setTextColor(15, 23, 42);
+          pdf.setFont('helvetica', 'bold');
+          pdf.setFontSize(44);
+          pdf.text('STUDY EASIER', pageWidth / 2, pageHeight / 2, {
+            align: 'center',
+            baseline: 'middle',
+            angle: 35
+          });
+          pdf.restoreGraphicsState();
+
+          // Clean footer on every page
+          pdf.setDrawColor(203, 213, 225);
+          pdf.line(12, pageHeight - 12, pageWidth - 12, pageHeight - 12);
+          pdf.setTextColor(100, 116, 139);
+          pdf.setFont('helvetica', 'normal');
+          pdf.setFontSize(9);
+          pdf.text('© 2026 Study Easier  •  All rights reserved', pageWidth / 2, pageHeight - 7, {
+            align: 'center'
+          });
+        }
+
+        pdf.save(`${safeTitle}.pdf`);
+      } catch (err) {
+        alert('Could not generate PDF: ' + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = originalText;
+      }
+    }
     async function downloadTestAsPdf(btn) {
       const pdfElement = document.getElementById('pdfContent');
       if (!pdfElement) return;
