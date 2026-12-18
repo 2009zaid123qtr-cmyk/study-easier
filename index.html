@@ -615,7 +615,8 @@
       wrap.appendChild(learnBtn);
       return wrap;
     }
-    async function downloadTestAsPdf(btn) {
+
+        async function downloadTestAsPdf(btn) {
       const pdfElement = document.getElementById('pdfContent');
       if (!pdfElement) return;
       const originalText = btn.textContent;
@@ -683,6 +684,7 @@
         btn.textContent = originalText;
       }
     }
+
     async function downloadTestAsPdf(btn) {
       const pdfElement = document.getElementById('pdfContent');
       if (!pdfElement) return;
