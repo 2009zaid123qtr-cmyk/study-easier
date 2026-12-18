@@ -8,6 +8,7 @@
   <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%236366f1'/%3E%3Cstop offset='100%25' stop-color='%23a855f7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' rx='42' fill='url(%23g)'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial,sans-serif' font-weight='bold' font-size='78' fill='%23ffffff'%3ESE%3C/text%3E%3Ccircle cx='140' cy='42' r='11' fill='%23fde047'/%3E%3C/svg%3E" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
   <style>
     * { box-sizing: border-box; }
     body {
@@ -22,6 +23,19 @@
       min-height: 100vh;
     }
 
+    /* ---- Zero-Lag Ambient Effects ---- */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      background-image: radial-gradient(rgba(129, 140, 248, 0.22) 1px, transparent 1px);
+      background-size: 28px 28px;
+      mask-image: radial-gradient(ellipse 80% 75% at 50% 45%, #000 35%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 75% at 50% 45%, #000 35%, transparent 100%);
+    }
+
     .bg-orb {
       position: fixed;
       border-radius: 50%;
@@ -34,6 +48,40 @@
     .orb-1 { width: 280px; height: 280px; background: #4f46e5; top: -60px; left: -80px; }
     .orb-2 { width: 260px; height: 260px; background: #7e22ce; bottom: -40px; right: -60px; animation-duration: 18s; animation-delay: -4s; }
     .orb-3 { width: 190px; height: 190px; background: #3b82f6; top: 45%; left: 60%; opacity: 0.14; animation-duration: 16s; animation-delay: -2s; }
+
+    .ambient-floaters {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .ambient-floaters span {
+      position: absolute;
+      bottom: -40px;
+      color: rgba(196, 181, 253, 0.14);
+      font-size: 22px;
+      font-weight: bold;
+      user-select: none;
+      will-change: transform, opacity;
+      animation: floatUpSlow linear infinite;
+    }
+    .ambient-floaters span:nth-child(1) { left: 6%;  font-size: 24px; animation-duration: 22s; animation-delay: 0s; }
+    .ambient-floaters span:nth-child(2) { left: 16%; font-size: 18px; animation-duration: 28s; animation-delay: -6s; }
+    .ambient-floaters span:nth-child(3) { left: 82%; font-size: 26px; animation-duration: 25s; animation-delay: -11s; }
+    .ambient-floaters span:nth-child(4) { left: 91%; font-size: 20px; animation-duration: 20s; animation-delay: -3s; }
+    .ambient-floaters span:nth-child(5) { left: 10%; font-size: 20px; animation-duration: 30s; animation-delay: -15s; }
+    .ambient-floaters span:nth-child(6) { left: 86%; font-size: 16px; animation-duration: 24s; animation-delay: -18s; }
+
+    @keyframes floatUpSlow {
+      0%   { transform: translateY(0) rotate(0deg); opacity: 0; }
+      15%  { opacity: 1; }
+      85%  { opacity: 1; }
+      100% { transform: translateY(-110vh) rotate(25deg); opacity: 0; }
+    }
+    @media (max-width: 720px) {
+      .ambient-floaters { display: none; }
+    }
 
     @keyframes drift {
       0% { transform: translate(0px, 0px) scale(1); }
@@ -53,7 +101,8 @@
       display: flex;
       justify-content: flex-end;
       align-items: center;
-      gap: 10px;
+      flex-wrap: wrap;
+      gap: 8px;
       margin-bottom: 6px;
       font-size: 13px;
     }
@@ -67,6 +116,45 @@
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
+    }
+    .pro-badge {
+      background: linear-gradient(135deg, #f59e0b, #eab308);
+      color: #111827;
+      font-weight: bold;
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
+    }
+    .upgrade-btn {
+      background: linear-gradient(135deg, #eab308, #f59e0b);
+      color: #111827;
+      font-weight: bold;
+      border: none;
+      margin-top: 0;
+      padding: 6px 12px;
+      font-size: 12px;
+      border-radius: 999px;
+    }
+    .quota-pill {
+      display: inline-block;
+      margin-top: 10px;
+      font-size: 12px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(79, 70, 229, 0.18);
+      border: 1px solid #4f46e5;
+      color: #c4b5fd;
+    }
+    .quota-pill.pro {
+      background: rgba(234, 179, 8, 0.18);
+      border-color: #eab308;
+      color: #fde047;
+    }
+    .quota-pill.limit {
+      background: rgba(239, 68, 68, 0.18);
+      border-color: #ef4444;
+      color: #fca5a5;
     }
 
     h1 {
@@ -91,7 +179,18 @@
       box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
     }
 
-    .upload-box { border: 2px dashed #6366f1; border-radius: 12px; padding: 20px; text-align: center; }
+    .upload-box {
+      border: 2px dashed #6366f1;
+      border-radius: 12px;
+      padding: 20px;
+      text-align: center;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .upload-box:hover {
+      border-color: #a855f7;
+      box-shadow: 0 0 28px rgba(139, 92, 246, 0.22);
+    }
+
     input[type="file"] { margin-top: 10px; color: #cbd5e1; max-width: 100%; }
     img { max-width: 100%; max-height: 360px; border-radius: 8px; margin-top: 12px; display: none; }
     .toggle-row { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 14px; font-size: 14px; color: #e2e8f0; cursor: pointer; }
@@ -469,9 +568,19 @@
   <div class="bg-orb orb-1"></div>
   <div class="bg-orb orb-2"></div>
   <div class="bg-orb orb-3"></div>
+  <div class="ambient-floaters" aria-hidden="true">
+    <span>✦</span>
+    <span>π</span>
+    <span>∑</span>
+    <span>★</span>
+    <span>Δ</span>
+    <span>✓</span>
+  </div>
 
   <!-- Top Account Bar -->
   <div class="top-bar" id="topBar">
+    <span class="pro-badge" id="proBadge" style="display:none;">★ PRO</span>
+    <button id="upgradeBtn" class="upgrade-btn" style="display:none;">★ Upgrade to Pro</button>
     <span class="user-pill" id="userPill" style="display:none;"></span>
     <button id="openAuthBtn" class="secondary small-btn">Sign Up / Log In</button>
     <button id="logoutBtn" class="secondary small-btn" style="display:none;">Log Out</button>
@@ -526,6 +635,8 @@
       <input type="checkbox" id="verbatimToggle" />
       <span>Exact wording mode (keep definitions verbatim)</span>
     </label>
+    <div id="quotaPill" class="quota-pill">2 free scans / week (sign in to track)</div>
+    <br />
     <button id="generateBtn" disabled>Generate Q&A</button>
   </div>
 
@@ -587,11 +698,32 @@
     const SUPABASE_ANON_KEY = 'sb_publishable_lnJoNnoPGU88-kzg3Lhl1w__kB4bzNe';
     const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
+    // ---- Paddle Configuration (Sandbox) ----
+    const PADDLE_CLIENT_TOKEN = 'test_7e9830a5f8f491d188c5e5a73e4';
+    const PADDLE_PRICE_ID = 'pri_01ma4phh7qybr5zhjf28kzkk79';
+    const FREE_WEEKLY_LIMIT = 2;
+
+    if (window.Paddle) {
+      Paddle.Environment.set('sandbox');
+      Paddle.Initialize({
+        token: PADDLE_CLIENT_TOKEN,
+        eventCallback: (evt) => {
+          if (evt.name === 'checkout.completed') {
+            setTimeout(() => loadUserProfile(), 2500);
+          }
+        }
+      });
+    }
+
     let currentUser = null;
-    let authMode = 'login'; // 'login' | 'signup'
+    let userProfile = null;
+    let authMode = 'login';
     let cachedDecks = [];
 
     const userPill = document.getElementById('userPill');
+    const proBadge = document.getElementById('proBadge');
+    const upgradeBtn = document.getElementById('upgradeBtn');
+    const quotaPill = document.getElementById('quotaPill');
     const openAuthBtn = document.getElementById('openAuthBtn');
     const logoutBtn = document.getElementById('logoutBtn');
     const authModal = document.getElementById('authModal');
@@ -635,6 +767,7 @@
     const importInput = document.getElementById('importInput');
 
     const STORAGE_KEY = 'snap_study_decks_v1';
+    const GUEST_QUOTA_KEY = 'study_easier_guest_quota_v1';
     let imageBase64 = '';
     let mimeType = 'image/jpeg';
     let currentDeck = null;
@@ -652,6 +785,123 @@
     let examSubmitted = false;
     let examAnswers = {};
     let examOptionsCache = {};
+
+    // ---- Paddle Checkout ----
+    function openProCheckout() {
+      if (!currentUser) {
+        authMsg.style.color = '#fde047';
+        authMsg.textContent = 'Please log in or sign up first to upgrade to Pro.';
+        authModal.classList.add('open');
+        return;
+      }
+      if (!window.Paddle) {
+        alert('Paddle checkout is still loading. Please try again in a second.');
+        return;
+      }
+      Paddle.Checkout.open({
+        items: [{ priceId: PADDLE_PRICE_ID, quantity: 1 }],
+        customer: { email: currentUser.email },
+        customData: { user_id: currentUser.id }
+      });
+    }
+
+    upgradeBtn.onclick = openProCheckout;
+
+    // ---- Weekly Scan Quota Helpers ----
+    function isNewWeek(weekStartIso) {
+      if (!weekStartIso) return true;
+      const diffMs = Date.now() - new Date(weekStartIso).getTime();
+      return diffMs >= 7 * 24 * 60 * 60 * 1000;
+    }
+
+    function getGuestQuota() {
+      try {
+        const q = JSON.parse(localStorage.getItem(GUEST_QUOTA_KEY) || '{}');
+        if (isNewWeek(q.week_start)) {
+          return { weekly_scans: 0, week_start: new Date().toISOString() };
+        }
+        return { weekly_scans: q.weekly_scans || 0, week_start: q.week_start };
+      } catch {
+        return { weekly_scans: 0, week_start: new Date().toISOString() };
+      }
+    }
+
+    async function loadUserProfile() {
+      if (!currentUser) {
+        userProfile = null;
+        updateQuotaUI();
+        return;
+      }
+      const { data } = await sb
+        .from('profiles')
+        .select('*')
+        .eq('id', currentUser.id)
+        .maybeSingle();
+
+      if (!data) {
+        const newProf = {
+          id: currentUser.id,
+          email: currentUser.email,
+          plan: 'free',
+          weekly_scans: 0,
+          week_start: new Date().toISOString()
+        };
+        await sb.from('profiles').insert([newProf]);
+        userProfile = newProf;
+      } else {
+        userProfile = data;
+      }
+      updateAuthUI();
+      updateQuotaUI();
+    }
+
+    function getRemainingFreeScans() {
+      if (userProfile?.plan === 'pro') return Infinity;
+      const src = currentUser && userProfile ? userProfile : getGuestQuota();
+      const used = isNewWeek(src.week_start) ? 0 : (src.weekly_scans || 0);
+      return Math.max(0, FREE_WEEKLY_LIMIT - used);
+    }
+
+    async function recordScanUsed() {
+      if (userProfile?.plan === 'pro') return;
+      if (currentUser && userProfile) {
+        const reset = isNewWeek(userProfile.week_start);
+        const nextScans = reset ? 1 : (userProfile.weekly_scans || 0) + 1;
+        const nextStart = reset ? new Date().toISOString() : userProfile.week_start;
+        userProfile.weekly_scans = nextScans;
+        userProfile.week_start = nextStart;
+        await sb
+          .from('profiles')
+          .update({ weekly_scans: nextScans, week_start: nextStart, updated_at: new Date().toISOString() })
+          .eq('id', currentUser.id);
+      } else {
+        const q = getGuestQuota();
+        q.weekly_scans += 1;
+        localStorage.setItem(GUEST_QUOTA_KEY, JSON.stringify(q));
+      }
+      updateQuotaUI();
+    }
+
+    function updateQuotaUI() {
+      const isPro = userProfile?.plan === 'pro';
+      if (isPro) {
+        quotaPill.className = 'quota-pill pro';
+        quotaPill.textContent = '★ PRO — Unlimited scans';
+        proBadge.style.display = 'inline-block';
+        upgradeBtn.style.display = 'none';
+        return;
+      }
+      proBadge.style.display = 'none';
+      upgradeBtn.style.display = 'inline-block';
+      const left = getRemainingFreeScans();
+      if (left <= 0) {
+        quotaPill.className = 'quota-pill limit';
+        quotaPill.textContent = '0 / 2 free scans left this week — Upgrade to Pro';
+      } else {
+        quotaPill.className = 'quota-pill';
+        quotaPill.textContent = `${left} / ${FREE_WEEKLY_LIMIT} free scans left this week`;
+      }
+    }
 
     // ---- Auth UI ----
     function setAuthMode(mode) {
@@ -716,6 +966,7 @@
         syncBadge.className = 'sync-tag';
       } else {
         userPill.style.display = 'none';
+        proBadge.style.display = 'none';
         openAuthBtn.style.display = 'inline-block';
         logoutBtn.style.display = 'none';
         syncBadge.textContent = 'Local Only';
@@ -816,6 +1067,7 @@
     sb.auth.onAuthStateChange((_event, session) => {
       currentUser = session?.user || null;
       updateAuthUI();
+      loadUserProfile();
       fetchDecks();
     });
 
@@ -891,7 +1143,6 @@
       `;
     }
 
-    // Export / Import JSON
     exportBtn.onclick = () => {
       if (!cachedDecks.length) { alert('No decks saved yet to export.'); return; }
       const blob = new Blob([JSON.stringify(cachedDecks, null, 2)], { type: 'application/json' });
@@ -1653,6 +1904,12 @@
     });
 
     generateBtn.addEventListener('click', async () => {
+      if (getRemainingFreeScans() <= 0) {
+        status.textContent = 'You reached your 2 free scans this week. Upgrade to Pro for unlimited scans!';
+        openProCheckout();
+        return;
+      }
+
       status.textContent = '';
       generateBtn.disabled = true;
       startTimer();
@@ -1675,6 +1932,7 @@
           return;
         }
 
+        await recordScanUsed();
         stopTimer(true);
         const newDeck = {
           title: data.title || 'Study Deck',
@@ -1694,6 +1952,7 @@
     });
 
     // Initial load
+    updateQuotaUI();
     fetchDecks();
   </script>
 </body>
