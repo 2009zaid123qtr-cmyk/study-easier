@@ -9,10 +9,31 @@ export default async function handler(req, res) {
       return res.status(500).json({ error: 'GEMINI_API_KEY is missing in Vercel Environment Variables.' });
     }
 
-    const { imageBase64, mimeType } = req.body || {};
+    const { imageBase64, mimeType, verbatim = false } = req.body || {};
     if (!imageBase64) {
       return res.status(400).json({ error: 'No image data received.' });
     }
+
+    const wordingRule = verbatim
+      ? 'STRICT RULE: Copy definitions, terms, and answers verbatim with exact wording from the image—do not paraphrase or alter words, letters, or punctuation.'
+      : 'Keep definitions accurate and concise while clearly explaining each concept.';
+
+    const prompt = `Analyze this study image carefully. Detect the primary language of the text (e.g., "ar" for Arabic or "en" for English).
+${wordingRule}
+
+Return ONLY a valid JSON object (no markdown fences, no extra text) in this exact format:
+{
+  "title": "Short 2-5 word topic title in the same language as the image",
+  "language": "ar or en",
+  "cards": [
+    {
+      "question": "Question text in the same language",
+      "answer": "Answer text in the same language",
+      "options": ["Wrong or correct option 1", "Option 2", "Option 3", "Option 4"]
+    }
+  ]
+}
+Include 6 cards. For each card's "options" array, include 4 plausible choices in the same language, with exactly ONE matching the "answer" verbatim.`;
 
     const response = await fetch(
       `https://generativelanguage.googleapis.com/v1beta/models/gemini-4-hydrogen:generateContent?key=${apiKey}`,
@@ -23,10 +44,7 @@ export default async function handler(req, res) {
           contents: [
             {
               parts: [
-                {
-                  text: `Analyze this study image carefully. Extract key facts, definitions, and concepts, and return ONLY a valid JSON array of 6 Q&A pairs in this exact format (no markdown, no extra text):
-[{"question": "...", "answer": "..."}]`
-                },
+                { text: prompt },
                 {
                   inlineData: {
                     mimeType: mimeType || 'image/jpeg',
