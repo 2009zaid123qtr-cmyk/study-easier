@@ -23,7 +23,7 @@ Detect the primary language ("ar" for Arabic or "en" for English).
 ${wordingRule}
 
 Exhaustive coverage rule:
-- Do NOT limit yourself to 6 cards. Generate as many cards as needed to cover 100% of the testable information on the page (every definition, fact, function, example, comparison, numbered list item, term, date, formula, and detail).
+- Do NOT limit yourself to 6 cards. Generate as many cards as needed to cover the testable information on the page (every definition, fact, function, example, comparison, numbered list item, term, date, formula, and detail).
 - Break dense paragraphs or multi-item lists into separate focused questions so nothing on the page is skipped.
 - Write clear, direct, exam-style questions (e.g., Define / State / Explain / Mention / What is / علل / عرّف / ما المقصود بـ / اذكر).
 - Assign each card a short 1-3 word "topic" tag (e.g., "Definitions", "Process", "التعريفات", "المقارنات") so cards can be filtered by tab.
@@ -44,6 +44,21 @@ Return ONLY a valid JSON object (no markdown fences, no extra text) in this exac
 }
 In "options", provide 4 plausible choices in the same language, with exactly ONE matching the "answer" verbatim.`;
 
+    function safeParseJson(rawText) {
+      const clean = rawText.replace(/```json|```/g, '').trim();
+      try {
+        return JSON.parse(clean);
+      } catch {
+        // Fallback if output got truncated mid-card: keep all complete cards
+        const lastCompleteCard = clean.lastIndexOf('},');
+        if (lastCompleteCard > 0) {
+          const repaired = clean.slice(0, lastCompleteCard + 1) + ']}';
+          return JSON.parse(repaired);
+        }
+        throw new Error('Could not parse JSON from model response. Try cropping to one section of the page.');
+      }
+    }
+
     const models = ['gemini-4-hydrogen', 'gemini-3.8-flash', 'gemini-2.5-flash'];
     let lastError = 'All models are currently busy. Please try again in a moment.';
 
@@ -55,7 +70,8 @@ In "options", provide 4 plausible choices in the same language, with exactly ONE
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             generationConfig: {
-              maxOutputTokens: 8192
+              maxOutputTokens: 16384,
+              responseMimeType: 'application/json'
             },
             contents: [
               {
@@ -79,13 +95,12 @@ In "options", provide 4 plausible choices in the same language, with exactly ONE
       if (response.ok) {
         const rawText = data.candidates?.[0]?.content?.parts?.[0]?.text || '';
         if (rawText) {
-          const cleanJson = rawText.replace(/```json|```/g, '').trim();
-          const parsed = JSON.parse(cleanJson);
+          const parsed = safeParseJson(rawText);
           return res.status(200).json(parsed);
         }
       } else {
         lastError = data.error?.message || `Gemini API error (${response.status})`;
-        if (![503, 429, 404].includes(response.status)) {
+        if (![503, 429, 404, 400].includes(response.status)) {
           return res.status(response.status).json({ error: lastError });
         }
       }
