@@ -85,6 +85,7 @@
     button:disabled { opacity: 0.5; cursor: not-allowed; }
     button.secondary { background: #26294b; color: #cbd5e1; }
     button.danger { background: #7f1d1d; padding: 6px 12px; font-size: 13px; margin: 0; }
+    button.test-btn { background: #0f766e; border: 1px solid #14b8a6; color: #f0fdfa; }
 
     .timer-box {
       display: none;
@@ -203,11 +204,7 @@
     .card.open .tap-hint { display: none; }
 
     /* 3D Flip Flashcards (Star / Revision Tab) */
-    .rev-stage {
-      perspective: 1200px;
-      margin: 12px auto 16px auto;
-      max-width: 620px;
-    }
+    .rev-stage { perspective: 1200px; margin: 12px auto 16px auto; max-width: 620px; }
     .rev-card-3d {
       position: relative;
       width: 100%;
@@ -239,39 +236,14 @@
       background: linear-gradient(145deg, #1b2f2e, #151c33);
       border-color: #22c55e;
     }
-    .rev-label {
-      font-size: 12px;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: #a5b4fc;
-      margin-bottom: 12px;
-      font-weight: bold;
-    }
+    .rev-label { font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: #a5b4fc; margin-bottom: 12px; font-weight: bold; }
     .rev-face.back .rev-label { color: #86efac; }
-    .rev-text {
-      font-size: 18px;
-      line-height: 1.65;
-      color: #f8fafc;
-      white-space: pre-line;
-      word-spacing: 0.04em;
-    }
+    .rev-text { font-size: 18px; line-height: 1.65; color: #f8fafc; white-space: pre-line; word-spacing: 0.04em; }
     .rev-face.back .rev-text { color: #dcfce7; font-size: 16px; }
     .rev-hint { font-size: 12px; color: #94a3b8; margin-top: 16px; }
-    .rev-controls {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      max-width: 620px;
-      margin: 0 auto;
-    }
+    .rev-controls { display: flex; justify-content: space-between; align-items: center; gap: 10px; max-width: 620px; margin: 0 auto; }
     .rev-controls button { margin-top: 0; }
-    .empty-state {
-      text-align: center;
-      padding: 32px 16px;
-      color: #94a3b8;
-      line-height: 1.6;
-    }
+    .empty-state { text-align: center; padding: 32px 16px; color: #94a3b8; line-height: 1.6; }
 
     .options { display: grid; gap: 8px; margin-top: 12px; }
     .opt-btn {
@@ -298,11 +270,125 @@
     .rtl { direction: rtl; text-align: right; }
     .ltr { direction: ltr; text-align: left; }
 
+    /* Printable Test Section (Preview & PDF) */
+    #testSheet {
+      display: none;
+      background: #ffffff;
+      color: #111827;
+      padding: 28px 32px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      font-family: Arial, sans-serif;
+    }
+    .test-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #cbd5e1;
+    }
+    .test-toolbar button { margin-top: 0; }
+    .test-header {
+      border-bottom: 2px solid #111827;
+      padding-bottom: 12px;
+      margin-bottom: 20px;
+    }
+    .test-header h2 { margin: 0 0 8px 0; font-size: 22px; color: #0f172a; }
+    .test-meta-row {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 14px;
+      color: #334155;
+      margin-top: 10px;
+    }
+    .test-section-title {
+      font-size: 16px;
+      font-weight: bold;
+      color: #0f172a;
+      background: #f1f5f9;
+      padding: 6px 12px;
+      border-left: 4px solid #334155;
+      margin: 20px 0 12px 0;
+    }
+    #testSheet.rtl .test-section-title {
+      border-left: none;
+      border-right: 4px solid #334155;
+    }
+    .test-q {
+      margin-bottom: 16px;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+    .test-q-text {
+      font-weight: bold;
+      font-size: 15px;
+      line-height: 1.5;
+      margin-bottom: 6px;
+      color: #0f172a;
+    }
+    .test-opts {
+      list-style: none;
+      padding: 0;
+      margin: 4px 0 0 18px;
+    }
+    #testSheet.rtl .test-opts { margin: 4px 18px 0 0; }
+    .test-opts li {
+      font-size: 14px;
+      margin-bottom: 5px;
+      line-height: 1.45;
+      color: #1e293b;
+    }
+    .write-lines { margin-top: 8px; }
+    .write-line {
+      border-bottom: 1px dashed #64748b;
+      height: 26px;
+      width: 100%;
+    }
+    .answer-key-page {
+      margin-top: 28px;
+      padding-top: 16px;
+      border-top: 2px solid #0f172a;
+      page-break-before: always;
+      break-before: page;
+    }
+    .key-item {
+      font-size: 13px;
+      line-height: 1.55;
+      margin-bottom: 8px;
+      white-space: pre-line;
+      color: #1e293b;
+    }
+
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #111827 !important;
+        max-width: 100% !important;
+        padding: 0 !important;
+      }
+      .bg-orb, h1, .upload-box, .timer-box, #status, #studyPanel, #savedPanel, .test-toolbar {
+        display: none !important;
+      }
+      #testSheet {
+        display: block !important;
+        padding: 12px !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        margin: 0 !important;
+      }
+    }
+
     @media (max-width: 600px) {
       .q { font-size: 15px; line-height: 1.65; }
       .a { font-size: 14px; }
       .panel { padding: 14px; }
       .rev-text { font-size: 16px; }
+      #testSheet { padding: 18px 16px; }
     }
   </style>
 </head>
@@ -337,12 +423,16 @@
 
   <div id="status"></div>
 
+  <!-- Printable Test Preview / PDF Container -->
+  <div id="testSheet"></div>
+
   <div class="panel" id="studyPanel" style="display:none;">
     <div class="mode-bar">
       <div class="mode-btns">
         <button id="flashcardModeBtn" class="active">Flashcards</button>
         <button id="quizModeBtn" class="secondary">Quiz Mode</button>
         <button id="revisionModeBtn" class="secondary">★ Revision <span class="star-tab-badge" id="starCountBadge">0</span></button>
+        <button id="generateTestBtn" class="test-btn">📄 Generate Test</button>
       </div>
       <div class="score-pill" id="scorePill" style="display:none;">Score: 0 / 0</div>
     </div>
@@ -366,6 +456,7 @@
     const timerEstimate = document.getElementById('timerEstimate');
     const progressFill = document.getElementById('progressFill');
     const status = document.getElementById('status');
+    const testSheet = document.getElementById('testSheet');
     const studyPanel = document.getElementById('studyPanel');
     const deckHeading = document.getElementById('deckHeading');
     const filterTabs = document.getElementById('filterTabs');
@@ -373,6 +464,7 @@
     const flashcardModeBtn = document.getElementById('flashcardModeBtn');
     const quizModeBtn = document.getElementById('quizModeBtn');
     const revisionModeBtn = document.getElementById('revisionModeBtn');
+    const generateTestBtn = document.getElementById('generateTestBtn');
     const starCountBadge = document.getElementById('starCountBadge');
     const scorePill = document.getElementById('scorePill');
     const savedPanel = document.getElementById('savedPanel');
@@ -383,7 +475,7 @@
     let mimeType = 'image/jpeg';
     let currentDeck = null;
     let currentDeckIndex = -1;
-    let currentMode = 'flashcards'; // 'flashcards' | 'quiz' | 'revision'
+    let currentMode = 'flashcards';
     let activeTopic = 'ALL';
     let quizScore = 0;
     let revIndex = 0;
@@ -443,20 +535,13 @@
     }
 
     function updateStarBadge() {
-      if (!currentDeck) {
-        starCountBadge.textContent = '0';
-        return;
-      }
-      const count = currentDeck.cards.filter(c => c.starred).length;
-      starCountBadge.textContent = String(count);
+      if (!currentDeck) { starCountBadge.textContent = '0'; return; }
+      starCountBadge.textContent = String(currentDeck.cards.filter(c => c.starred).length);
     }
 
     function renderSavedDecks() {
       const decks = getSavedDecks();
-      if (!decks.length) {
-        savedPanel.style.display = 'none';
-        return;
-      }
+      if (!decks.length) { savedPanel.style.display = 'none'; return; }
       savedPanel.style.display = 'block';
       deckList.innerHTML = '';
 
@@ -473,12 +558,12 @@
         delBtn.className = 'danger';
         delBtn.textContent = 'Delete';
         delBtn.onclick = () => {
-          const updated = getSavedDecks().filter((_, i) => i !== index);
-          saveDecks(updated);
+          saveDecks(getSavedDecks().filter((_, i) => i !== index));
           if (currentDeckIndex === index) {
             currentDeck = null;
             currentDeckIndex = -1;
             studyPanel.style.display = 'none';
+            testSheet.style.display = 'none';
           }
           renderSavedDecks();
         };
@@ -495,6 +580,7 @@
       currentMode = 'flashcards';
       activeTopic = 'ALL';
       revIndex = 0;
+      testSheet.style.display = 'none';
       studyPanel.style.display = 'block';
       updateStarBadge();
       renderDeck();
@@ -545,6 +631,95 @@
       return wrap;
     }
 
+    function buildPrintableTest() {
+      if (!currentDeck || !currentDeck.cards.length) return;
+      const rtl = currentDeck.language === 'ar' || isArabic(currentDeck.title);
+      const cards = activeTopic === 'ALL'
+        ? currentDeck.cards
+        : currentDeck.cards.filter(c => c.topic === activeTopic);
+
+      const total = cards.length;
+      const mcqCount = Math.max(1, Math.ceil(total * 0.65)); // ~65% multiple choice, ~35% written
+      const mcqCards = cards.slice(0, mcqCount);
+      const writtenCards = cards.slice(mcqCount);
+      const letters = rtl ? ['أ', 'ب', 'ج', 'د'] : ['A', 'B', 'C', 'D'];
+
+      testSheet.className = rtl ? 'rtl' : 'ltr';
+      testSheet.style.display = 'block';
+
+      let mcqHtml = '';
+      let keyHtml = '';
+
+      mcqCards.forEach((item, idx) => {
+        const opts = Array.isArray(item.options) && item.options.length
+          ? [...item.options]
+          : [item.answer];
+        opts.sort(() => Math.random() - 0.5);
+        const correctIdx = opts.findIndex(o => o.trim() === item.answer.trim());
+        const correctLetter = correctIdx >= 0 ? letters[correctIdx] : '';
+
+        mcqHtml += `<div class="test-q">
+          <div class="test-q-text">${idx + 1}. ${item.question}</div>
+          <ul class="test-opts">
+            ${opts.map((o, i) => `<li><strong>(${letters[i] || i + 1})</strong> ${o}</li>`).join('')}
+          </ul>
+        </div>`;
+
+        keyHtml += `<div class="key-item"><strong>${idx + 1}.</strong> ${correctLetter ? `(${correctLetter}) ` : ''}${item.answer}</div>`;
+      });
+
+      let writtenHtml = '';
+      writtenCards.forEach((item, idx) => {
+        const qNum = mcqCards.length + idx + 1;
+        writtenHtml += `<div class="test-q">
+          <div class="test-q-text">${qNum}. ${item.question}</div>
+          <div class="write-lines">
+            <div class="write-line"></div>
+            <div class="write-line"></div>
+            <div class="write-line"></div>
+          </div>
+        </div>`;
+
+        keyHtml += `<div class="key-item"><strong>${qNum}.</strong> ${item.answer}</div>`;
+      });
+
+      testSheet.innerHTML = `
+        <div class="test-toolbar">
+          <strong style="color:#0f172a;">${rtl ? 'معاينة الاختبار للطباعة / PDF' : 'Printable Test Preview'}</strong>
+          <div style="display:flex; gap:8px;">
+            <button id="printPdfBtn" class="test-btn">${rtl ? 'حفظ كـ PDF / طباعة' : 'Save as PDF / Print'}</button>
+            <button id="closeTestBtn" class="secondary">${rtl ? 'إغلاق' : 'Close'}</button>
+          </div>
+        </div>
+
+        <div class="test-header">
+          <h2>${currentDeck.title}</h2>
+          <div class="test-meta-row">
+            <span><strong>${rtl ? 'الاسم:' : 'Name:'}</strong> _______________________</span>
+            <span><strong>${rtl ? 'التاريخ:' : 'Date:'}</strong> ${new Date().toLocaleDateString()}</span>
+            <span><strong>${rtl ? 'الدرجة:' : 'Score:'}</strong> ______ / ${cards.length}</span>
+          </div>
+        </div>
+
+        <div class="test-section-title">${rtl ? 'القسم الأول: اختر الإجابة الصحيحة' : 'Part 1: Multiple Choice'}</div>
+        ${mcqHtml}
+
+        ${writtenCards.length ? `
+          <div class="test-section-title">${rtl ? 'القسم الثاني: الأسئلة المقالية / الكتابية' : 'Part 2: Written Questions'}</div>
+          ${writtenHtml}
+        ` : ''}
+
+        <div class="answer-key-page">
+          <div class="test-section-title" style="margin-top:0;">${rtl ? 'نموذج الإجابة' : 'Answer Key'}</div>
+          ${keyHtml}
+        </div>
+      `;
+
+      document.getElementById('printPdfBtn').onclick = () => window.print();
+      document.getElementById('closeTestBtn').onclick = () => { testSheet.style.display = 'none'; };
+      testSheet.scrollIntoView({ behavior: 'smooth' });
+    }
+
     function renderDeck() {
       if (!currentDeck) return;
       const rtl = currentDeck.language === 'ar' || isArabic(currentDeck.title);
@@ -559,7 +734,6 @@
       quizModeBtn.className = currentMode === 'quiz' ? 'active' : 'secondary';
       revisionModeBtn.className = currentMode === 'revision' ? 'active' : 'secondary';
 
-      // Build topic filter tabs (hidden in 3D revision mode)
       filterTabs.innerHTML = '';
       if (currentMode !== 'revision') {
         const topics = Array.from(new Set(currentDeck.cards.map(c => c.topic).filter(Boolean)));
@@ -599,7 +773,6 @@
 
         const stage = document.createElement('div');
         stage.className = 'rev-stage';
-
         const card3d = document.createElement('div');
         card3d.className = 'rev-card-3d';
 
@@ -631,27 +804,16 @@
         const prevBtn = document.createElement('button');
         prevBtn.className = 'secondary';
         prevBtn.textContent = rtl ? '→ السابق' : '← Prev';
-        prevBtn.onclick = () => {
-          revIndex = (revIndex - 1 + starredCards.length) % starredCards.length;
-          renderDeck();
-        };
+        prevBtn.onclick = () => { revIndex = (revIndex - 1 + starredCards.length) % starredCards.length; renderDeck(); };
 
         const unstarBtn = document.createElement('button');
         unstarBtn.className = 'icon-btn star active';
         unstarBtn.textContent = rtl ? '★ إزالة من المراجعة' : '★ Remove star';
-        unstarBtn.onclick = () => {
-          item.starred = false;
-          persistCurrentDeck();
-          renderSavedDecks();
-          renderDeck();
-        };
+        unstarBtn.onclick = () => { item.starred = false; persistCurrentDeck(); renderSavedDecks(); renderDeck(); };
 
         const nextBtn = document.createElement('button');
         nextBtn.textContent = rtl ? 'التالي ←' : 'Next →';
-        nextBtn.onclick = () => {
-          revIndex = (revIndex + 1) % starredCards.length;
-          renderDeck();
-        };
+        nextBtn.onclick = () => { revIndex = (revIndex + 1) % starredCards.length; renderDeck(); };
 
         controls.appendChild(prevBtn);
         controls.appendChild(unstarBtn);
@@ -674,12 +836,9 @@
 
           const header = document.createElement('div');
           header.className = 'card-header';
-
           const left = document.createElement('div');
           left.className = 'header-left';
-          const badgeLabel = rtl ? `س${idx + 1}` : `Q${idx + 1}`;
-          left.innerHTML = `<span class="q-badge">${badgeLabel}</span>${item.topic ? `<span class="topic-tag">${item.topic}</span>` : ''}`;
-
+          left.innerHTML = `<span class="q-badge">${rtl ? `س${idx + 1}` : `Q${idx + 1}`}</span>${item.topic ? `<span class="topic-tag">${item.topic}</span>` : ''}`;
           header.appendChild(left);
           header.appendChild(makeStatusActions(item, rtl));
 
@@ -718,8 +877,7 @@
           header.className = 'card-header';
           const left = document.createElement('div');
           left.className = 'header-left';
-          const badgeLabel = rtl ? `س${idx + 1}` : `Q${idx + 1}`;
-          left.innerHTML = `<span class="q-badge">${badgeLabel}</span>${item.topic ? `<span class="topic-tag">${item.topic}</span>` : ''}`;
+          left.innerHTML = `<span class="q-badge">${rtl ? `س${idx + 1}` : `Q${idx + 1}`}</span>${item.topic ? `<span class="topic-tag">${item.topic}</span>` : ''}`;
           header.appendChild(left);
           header.appendChild(makeStatusActions(item, rtl));
           card.appendChild(header);
@@ -731,7 +889,6 @@
 
           const optBox = document.createElement('div');
           optBox.className = 'options';
-
           const opts = Array.isArray(item.options) && item.options.length ? [...item.options] : [item.answer];
           opts.sort(() => Math.random() - 0.5);
 
@@ -769,6 +926,7 @@
     flashcardModeBtn.onclick = () => { currentMode = 'flashcards'; renderDeck(); };
     quizModeBtn.onclick = () => { currentMode = 'quiz'; renderDeck(); };
     revisionModeBtn.onclick = () => { currentMode = 'revision'; revIndex = 0; renderDeck(); };
+    generateTestBtn.onclick = () => buildPrintableTest();
 
     imageInput.addEventListener('change', (e) => {
       const file = e.target.files[0];
