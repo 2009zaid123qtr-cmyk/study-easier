@@ -15,11 +15,17 @@ export default async function handler(req, res) {
     }
 
     const wordingRule = verbatim
-      ? 'STRICT RULE: Copy definitions, terms, and answers verbatim with exact wording from the image—do not paraphrase or alter words, letters, or punctuation.'
-      : 'Keep definitions accurate and concise while clearly explaining each concept.';
+      ? 'STRICT VERBATIM RULE: Copy definitions, terms, facts, and answers word-for-word from the image with ZERO altered words, letters, or punctuation marks.'
+      : 'Keep every definition accurate, direct, and styled like an official school revision/exam card.';
 
-    const prompt = `Analyze this study image carefully. Detect the primary language of the text (e.g., "ar" for Arabic or "en" for English).
+    const prompt = `Analyze this study image carefully and turn it into exam-style revision flashcards (like structured Arabic/Biology/IT study decks).
+Detect the primary language ("ar" for Arabic or "en" for English).
 ${wordingRule}
+
+Rules for formulating questions:
+- Write clear, direct, numbered-exam-style questions (e.g., Define / State / Explain / Mention / What is / علل / عرّف / ما المقصود بـ / اذكر).
+- Assign each card a short 1-3 word "topic" tag (e.g., "Definitions", "Process", "التعريفات", "المقارنات") so cards can be filtered by tab.
+- Preserve line breaks inside multi-point answers using "\\n".
 
 Return ONLY a valid JSON object (no markdown fences, no extra text) in this exact format:
 {
@@ -27,13 +33,14 @@ Return ONLY a valid JSON object (no markdown fences, no extra text) in this exac
   "language": "ar or en",
   "cards": [
     {
+      "topic": "Short 1-3 word tag",
       "question": "Question text in the same language",
-      "answer": "Answer text in the same language",
-      "options": ["Wrong or correct option 1", "Option 2", "Option 3", "Option 4"]
+      "answer": "Answer text in the same language (use \\n for bullet/numbered points)",
+      "options": ["Option 1", "Option 2", "Option 3", "Option 4"]
     }
   ]
 }
-Include 6 cards. For each card's "options" array, include 4 plausible choices in the same language, with exactly ONE matching the "answer" verbatim.`;
+Include 6 cards. In "options", provide 4 plausible choices in the same language, with exactly ONE matching the "answer" verbatim.`;
 
     const models = ['gemini-4-hydrogen', 'gemini-3.8-flash', 'gemini-2.5-flash'];
     let lastError = 'All models are currently busy. Please try again in a moment.';
@@ -73,7 +80,6 @@ Include 6 cards. For each card's "options" array, include 4 plausible choices in
         }
       } else {
         lastError = data.error?.message || `Gemini API error (${response.status})`;
-        // Retry next model on high demand / overload (503, 429) or missing model (404)
         if (![503, 429, 404].includes(response.status)) {
           return res.status(response.status).json({ error: lastError });
         }
