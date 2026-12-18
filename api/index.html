@@ -1,1 +1,88 @@
 index.html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Snap & Study Q&A</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #0f1020; color: #f1f5f9; max-width: 700px; margin: 0 auto; padding: 20px; }
+    h1 { text-align: center; color: #a78bfa; }
+    .upload-box { border: 2px dashed #6366f1; border-radius: 12px; padding: 24px; text-align: center; margin-bottom: 20px; }
+    input[type="file"] { margin-top: 10px; color: #cbd5e1; }
+    img { max-width: 100%; border-radius: 8px; margin-top: 12px; display: none; }
+    button { background: #6366f1; color: white; border: none; padding: 12px 24px; border-radius: 8px; font-size: 16px; cursor: pointer; margin-top: 12px; }
+    button:disabled { opacity: 0.5; }
+    .card { background: #1e1b4b; border-radius: 10px; padding: 16px; margin-bottom: 12px; cursor: pointer; }
+    .q { font-weight: bold; color: #e0e7ff; }
+    .a { margin-top: 8px; color: #94a3b8; display: none; }
+    .card.open .a { display: block; color: #86efac; }
+  </style>
+</head>
+<body>
+  <h1>Snap & Study Q&A</h1>
+  <div class="upload-box">
+    <p>Upload or snap a photo of your notes or textbook page</p>
+    <input type="file" id="imageInput" accept="image/*" capture="environment" />
+    <br />
+    <img id="preview" alt="Preview" />
+    <br />
+    <button id="generateBtn" disabled>Generate Q&A</button>
+  </div>
+  <div id="status"></div>
+  <div id="results"></div>
+
+  <script>
+    const imageInput = document.getElementById('imageInput');
+    const preview = document.getElementById('preview');
+    const generateBtn = document.getElementById('generateBtn');
+    const status = document.getElementById('status');
+    const results = document.getElementById('results');
+
+    let imageBase64 = '';
+    let mimeType = 'image/jpeg';
+
+    imageInput.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      mimeType = file.type;
+      const reader = new FileReader();
+      reader.onload = () => {
+        preview.src = reader.result;
+        preview.style.display = 'inline-block';
+        imageBase64 = reader.result.split(',')[1];
+        generateBtn.disabled = false;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    generateBtn.addEventListener('click', async () => {
+      status.textContent = 'Analyzing image and generating Q&A...';
+      results.innerHTML = '';
+      generateBtn.disabled = true;
+
+      try {
+        const res = await fetch('/api/generate', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ imageBase64, mimeType })
+        });
+        const qaList = await res.json();
+        status.textContent = 'Tap any card to reveal the answer:';
+
+        qaList.forEach(item => {
+          const card = document.createElement('div');
+          card.className = 'card';
+          card.innerHTML = `<div class="q">Q: ${item.question}</div><div class="a">A: ${item.answer}</div>`;
+          card.onclick = () => card.classList.toggle('open');
+          results.appendChild(card);
+        });
+      } catch (err) {
+        status.textContent = 'Error generating Q&A. Check your API key or try a smaller image.';
+      } finally {
+        generateBtn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
