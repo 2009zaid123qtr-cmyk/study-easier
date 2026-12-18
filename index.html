@@ -3,7 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Snap & Study Q&A</title>
+  <title>Study Easier</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%236366f1'/%3E%3Cstop offset='100%25' stop-color='%23a855f7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial,sans-serif' font-weight='bold' font-size='28' fill='%23ffffff'%3ESE%3C/text%3E%3Ccircle cx='50' cy='15' r='4' fill='%23fde047'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%236366f1'/%3E%3Cstop offset='100%25' stop-color='%23a855f7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' rx='42' fill='url(%23g)'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial,sans-serif' font-weight='bold' font-size='78' fill='%23ffffff'%3ESE%3C/text%3E%3Ccircle cx='140' cy='42' r='11' fill='%23fde047'/%3E%3C/svg%3E" />
   <style>
     * { box-sizing: border-box; }
     body {
@@ -46,7 +48,10 @@
     }
 
     h1 {
-      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
       color: #c4b5fd;
       margin-bottom: 18px;
       animation: floatTitle 4.5s ease-in-out infinite;
@@ -126,7 +131,6 @@
     }
     .tab-btn.active { background: #4f46e5; border-color: #a5b4fc; color: #ffffff; }
 
-    /* Standard List Card */
     .card {
       background: linear-gradient(145deg, #1b1c38, #16172e);
       border-radius: 12px;
@@ -169,7 +173,6 @@
       border-radius: 999px;
     }
 
-    /* Star / Mastered / Still Learning Buttons */
     .status-actions { display: flex; align-items: center; gap: 6px; }
     .icon-btn {
       margin-top: 0;
@@ -203,7 +206,6 @@
     .tap-hint { font-size: 12px; color: #94a3b8; margin-top: 8px; }
     .card.open .tap-hint { display: none; }
 
-    /* 3D Flip Flashcards (Star / Revision Tab) */
     .rev-stage { perspective: 1200px; margin: 12px auto 16px auto; max-width: 620px; }
     .rev-card-3d {
       position: relative;
@@ -270,7 +272,6 @@
     .rtl { direction: rtl; text-align: right; }
     .ltr { direction: ltr; text-align: left; }
 
-    /* Printable Test Section (Preview & PDF) */
     #testSheet {
       display: none;
       background: #ffffff;
@@ -331,24 +332,11 @@
       margin-bottom: 6px;
       color: #0f172a;
     }
-    .test-opts {
-      list-style: none;
-      padding: 0;
-      margin: 4px 0 0 18px;
-    }
+    .test-opts { list-style: none; padding: 0; margin: 4px 0 0 18px; }
     #testSheet.rtl .test-opts { margin: 4px 18px 0 0; }
-    .test-opts li {
-      font-size: 14px;
-      margin-bottom: 5px;
-      line-height: 1.45;
-      color: #1e293b;
-    }
+    .test-opts li { font-size: 14px; margin-bottom: 5px; line-height: 1.45; color: #1e293b; }
     .write-lines { margin-top: 8px; }
-    .write-line {
-      border-bottom: 1px dashed #64748b;
-      height: 26px;
-      width: 100%;
-    }
+    .write-line { border-bottom: 1px dashed #64748b; height: 26px; width: 100%; }
     .answer-key-page {
       margin-top: 28px;
       padding-top: 16px;
@@ -356,12 +344,31 @@
       page-break-before: always;
       break-before: page;
     }
-    .key-item {
-      font-size: 13px;
-      line-height: 1.55;
-      margin-bottom: 8px;
-      white-space: pre-line;
-      color: #1e293b;
+    .key-item { font-size: 13px; line-height: 1.55; margin-bottom: 8px; white-space: pre-line; color: #1e293b; }
+
+    .pdf-watermark {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) rotate(-32deg);
+      font-size: 64px;
+      font-weight: bold;
+      letter-spacing: 0.12em;
+      color: rgba(15, 23, 42, 0.07);
+      pointer-events: none;
+      z-index: 0;
+      white-space: nowrap;
+      display: none;
+    }
+
+    .pdf-footer {
+      display: none;
+      text-align: center;
+      font-size: 11px;
+      color: #64748b;
+      margin-top: 24px;
+      padding-top: 8px;
+      border-top: 1px solid #cbd5e1;
     }
 
     @media print {
@@ -381,6 +388,10 @@
         box-shadow: none !important;
         margin: 0 !important;
       }
+      .pdf-watermark,
+      .pdf-footer {
+        display: block !important;
+      }
     }
 
     @media (max-width: 600px) {
@@ -397,7 +408,20 @@
   <div class="bg-orb orb-2"></div>
   <div class="bg-orb orb-3"></div>
 
-  <h1>Snap & Study Q&A</h1>
+  <h1>
+    <svg width="42" height="42" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0;">
+      <defs>
+        <linearGradient id="seGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#6366f1"/>
+          <stop offset="100%" stop-color="#a855f7"/>
+        </linearGradient>
+      </defs>
+      <rect width="64" height="64" rx="16" fill="url(#seGrad)"/>
+      <text x="50%" y="55%" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-weight="bold" font-size="28" fill="#ffffff">SE</text>
+      <circle cx="50" cy="15" r="4" fill="#fde047"/>
+    </svg>
+    <span>Study Easier</span>
+  </h1>
 
   <div class="panel upload-box">
     <p>Upload or snap a photo of your notes or textbook page</p>
@@ -423,7 +447,6 @@
 
   <div id="status"></div>
 
-  <!-- Printable Test Preview / PDF Container -->
   <div id="testSheet"></div>
 
   <div class="panel" id="studyPanel" style="display:none;">
@@ -639,7 +662,7 @@
         : currentDeck.cards.filter(c => c.topic === activeTopic);
 
       const total = cards.length;
-      const mcqCount = Math.max(1, Math.ceil(total * 0.65)); // ~65% multiple choice, ~35% written
+      const mcqCount = Math.max(1, Math.ceil(total * 0.65));
       const mcqCards = cards.slice(0, mcqCount);
       const writtenCards = cards.slice(mcqCount);
       const letters = rtl ? ['أ', 'ب', 'ج', 'د'] : ['A', 'B', 'C', 'D'];
@@ -684,6 +707,7 @@
       });
 
       testSheet.innerHTML = `
+        <div class="pdf-watermark">STUDY EASIER</div>
         <div class="test-toolbar">
           <strong style="color:#0f172a;">${rtl ? 'معاينة الاختبار للطباعة / PDF' : 'Printable Test Preview'}</strong>
           <div style="display:flex; gap:8px;">
@@ -713,6 +737,7 @@
           <div class="test-section-title" style="margin-top:0;">${rtl ? 'نموذج الإجابة' : 'Answer Key'}</div>
           ${keyHtml}
         </div>
+        <div class="pdf-footer">© 2026 Study Easier • All rights reserved</div>
       `;
 
       document.getElementById('printPdfBtn').onclick = () => window.print();
