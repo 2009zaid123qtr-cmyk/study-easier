@@ -689,4 +689,158 @@
 
           const hintDiv = document.createElement('div');
           hintDiv.className = 'tap-hint';
-          hintDiv.textContent = rtl ? 'اضغط لإظهار الإجابة' : 'Tap to reveal
+          hintDiv.textContent = rtl ? 'اضغط لإظهار الإجابة' : 'Tap to reveal answer';
+
+          const aDiv = document.createElement('div');
+          aDiv.className = 'a';
+          aDiv.textContent = item.answer;
+
+          card.appendChild(header);
+          card.appendChild(qDiv);
+          card.appendChild(hintDiv);
+          card.appendChild(aDiv);
+          card.onclick = () => card.classList.toggle('open');
+          results.appendChild(card);
+        });
+      } else {
+        quizScore = 0;
+        scorePill.style.display = 'inline-block';
+        scorePill.textContent = `Score: 0 / ${visibleCards.length}`;
+        status.textContent = rtl ? 'اختر الإجابة الصحيحة لكل سؤال:' : 'Select the correct answer for each question:';
+
+        visibleCards.forEach((item, idx) => {
+          const card = document.createElement('div');
+          card.className = 'card' + (item.status === 'mastered' ? ' status-mastered' : item.status === 'learning' ? ' status-learning' : '');
+          card.style.animationDelay = `${idx * 0.04}s`;
+          card.style.cursor = 'default';
+
+          const header = document.createElement('div');
+          header.className = 'card-header';
+          const left = document.createElement('div');
+          left.className = 'header-left';
+          const badgeLabel = rtl ? `س${idx + 1}` : `Q${idx + 1}`;
+          left.innerHTML = `<span class="q-badge">${badgeLabel}</span>${item.topic ? `<span class="topic-tag">${item.topic}</span>` : ''}`;
+          header.appendChild(left);
+          header.appendChild(makeStatusActions(item, rtl));
+          card.appendChild(header);
+
+          const qDiv = document.createElement('div');
+          qDiv.className = 'q';
+          qDiv.textContent = item.question;
+          card.appendChild(qDiv);
+
+          const optBox = document.createElement('div');
+          optBox.className = 'options';
+
+          const opts = Array.isArray(item.options) && item.options.length ? [...item.options] : [item.answer];
+          opts.sort(() => Math.random() - 0.5);
+
+          let locked = false;
+          opts.forEach(optText => {
+            const btn = document.createElement('button');
+            btn.className = 'opt-btn';
+            btn.textContent = optText;
+            btn.onclick = () => {
+              if (locked) return;
+              locked = true;
+              if (optText.trim() === item.answer.trim()) {
+                btn.classList.add('correct');
+                quizScore++;
+                item.status = 'mastered';
+              } else {
+                btn.classList.add('wrong');
+                item.status = 'learning';
+                Array.from(optBox.children).forEach(b => {
+                  if (b.textContent.trim() === item.answer.trim()) b.classList.add('correct');
+                });
+              }
+              persistCurrentDeck();
+              scorePill.textContent = `Score: ${quizScore} / ${visibleCards.length}`;
+            };
+            optBox.appendChild(btn);
+          });
+
+          card.appendChild(optBox);
+          results.appendChild(card);
+        });
+      }
+    }
+
+    flashcardModeBtn.onclick = () => { currentMode = 'flashcards'; renderDeck(); };
+    quizModeBtn.onclick = () => { currentMode = 'quiz'; renderDeck(); };
+    revisionModeBtn.onclick = () => { currentMode = 'revision'; revIndex = 0; renderDeck(); };
+
+    imageInput.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          const maxW = 1200;
+          const scale = Math.min(1, maxW / img.width);
+          canvas.width = img.width * scale;
+          canvas.height = img.height * scale;
+          canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+
+          const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.8);
+          preview.src = compressedDataUrl;
+          preview.style.display = 'inline-block';
+          imageBase64 = compressedDataUrl.split(',')[1];
+          mimeType = 'image/jpeg';
+          generateBtn.disabled = false;
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    generateBtn.addEventListener('click', async () => {
+      status.textContent = '';
+      generateBtn.disabled = true;
+      startTimer();
+
+      try {
+        const res = await fetch('/api/generate', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            imageBase64,
+            mimeType,
+            verbatim: verbatimToggle.checked
+          })
+        });
+        const data = await res.json();
+
+        if (!res.ok || !Array.isArray(data.cards)) {
+          stopTimer(false);
+          status.textContent = 'Error: ' + (data.error || JSON.stringify(data));
+          return;
+        }
+
+        stopTimer(true);
+        const newDeck = {
+          title: data.title || 'Study Deck',
+          language: data.language || (isArabic(data.cards[0]?.question) ? 'ar' : 'en'),
+          date: new Date().toLocaleDateString(),
+          cards: data.cards.map(c => ({ ...c, starred: false, status: '' }))
+        };
+
+        const decks = getSavedDecks();
+        decks.unshift(newDeck);
+        saveDecks(decks);
+        renderSavedDecks();
+        loadDeck(newDeck, 0);
+      } catch (err) {
+        stopTimer(false);
+        status.textContent = 'Error: ' + err.message;
+      } finally {
+        generateBtn.disabled = false;
+      }
+    });
+
+    renderSavedDecks();
+  </script>
+</body>
+</html>
