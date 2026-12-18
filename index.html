@@ -8,66 +8,40 @@
     * { box-sizing: border-box; }
     body {
       font-family: Arial, sans-serif;
-      background: #0f1020;
+      background: #0d0e1c;
       color: #f1f5f9;
-      max-width: 760px;
+      max-width: 780px;
       margin: 0 auto;
-      padding: 20px;
+      padding: 20px 16px;
       position: relative;
       overflow-x: hidden;
       min-height: 100vh;
     }
 
-    /* Ambient floating background orbs */
     .bg-orb {
       position: fixed;
       border-radius: 50%;
       filter: blur(70px);
-      opacity: 0.22;
+      opacity: 0.2;
       z-index: -1;
       pointer-events: none;
       animation: drift 14s ease-in-out infinite alternate;
     }
-    .orb-1 {
-      width: 280px;
-      height: 280px;
-      background: #6366f1;
-      top: -60px;
-      left: -80px;
-    }
-    .orb-2 {
-      width: 260px;
-      height: 260px;
-      background: #a855f7;
-      bottom: -40px;
-      right: -60px;
-      animation-duration: 18s;
-      animation-delay: -4s;
-    }
-    .orb-3 {
-      width: 190px;
-      height: 190px;
-      background: #38bdf8;
-      top: 45%;
-      left: 60%;
-      opacity: 0.14;
-      animation-duration: 16s;
-      animation-delay: -2s;
-    }
+    .orb-1 { width: 280px; height: 280px; background: #4f46e5; top: -60px; left: -80px; }
+    .orb-2 { width: 260px; height: 260px; background: #7e22ce; bottom: -40px; right: -60px; animation-duration: 18s; animation-delay: -4s; }
+    .orb-3 { width: 190px; height: 190px; background: #3b82f6; top: 45%; left: 60%; opacity: 0.14; animation-duration: 16s; animation-delay: -2s; }
 
     @keyframes drift {
       0% { transform: translate(0px, 0px) scale(1); }
       50% { transform: translate(24px, -28px) scale(1.06); }
       100% { transform: translate(-18px, 22px) scale(0.96); }
     }
-
     @keyframes floatTitle {
       0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-5px); }
+      50% { transform: translateY(-4px); }
     }
-
     @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(16px); }
+      from { opacity: 0; transform: translateY(14px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
@@ -80,68 +54,38 @@
     }
 
     .panel {
-      background: rgba(23, 21, 48, 0.85);
+      background: rgba(21, 22, 42, 0.88);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
       border: 1px solid #312e81;
       border-radius: 14px;
-      padding: 20px;
-      margin-bottom: 20px;
+      padding: 18px;
+      margin-bottom: 18px;
       box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
-    }
-    .panel:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 16px 38px rgba(79, 70, 229, 0.18);
     }
 
-    .upload-box {
-      border: 2px dashed #6366f1;
-      border-radius: 12px;
-      padding: 20px;
-      text-align: center;
-    }
+    .upload-box { border: 2px dashed #6366f1; border-radius: 12px; padding: 20px; text-align: center; }
     input[type="file"] { margin-top: 10px; color: #cbd5e1; max-width: 100%; }
-    img {
-      max-width: 100%;
-      max-height: 360px;
-      border-radius: 8px;
-      margin-top: 12px;
-      display: none;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
-    }
-    .toggle-row {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      margin-top: 14px;
-      font-size: 15px;
-      color: #e2e8f0;
-    }
+    img { max-width: 100%; max-height: 360px; border-radius: 8px; margin-top: 12px; display: none; }
+    .toggle-row { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 14px; font-size: 14px; color: #e2e8f0; }
     .toggle-row input { width: 18px; height: 18px; accent-color: #6366f1; cursor: pointer; }
 
     button {
       background: #6366f1;
       color: white;
       border: none;
-      padding: 11px 20px;
+      padding: 10px 18px;
       border-radius: 8px;
       font-size: 15px;
       cursor: pointer;
       margin-top: 12px;
-      transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+      transition: transform 0.2s ease, background 0.2s ease;
     }
-    button:hover:not(:disabled) {
-      transform: translateY(-2px);
-      box-shadow: 0 6px 18px rgba(99, 102, 241, 0.4);
-    }
-    button:active:not(:disabled) { transform: translateY(0px); }
+    button:hover:not(:disabled) { transform: translateY(-2px); }
     button:disabled { opacity: 0.5; cursor: not-allowed; }
-    button.secondary { background: #312e81; }
+    button.secondary { background: #26294b; color: #cbd5e1; }
     button.danger { background: #7f1d1d; padding: 6px 12px; font-size: 13px; margin: 0; }
 
-    /* Estimated time & progress bar */
     .timer-box {
       display: none;
       background: rgba(30, 27, 75, 0.85);
@@ -151,67 +95,102 @@
       margin-bottom: 16px;
       animation: fadeUp 0.3s ease;
     }
-    .timer-top {
-      display: flex;
-      justify-content: space-between;
-      font-size: 14px;
-      color: #c4b5fd;
-      margin-bottom: 8px;
-    }
-    .progress-track {
-      width: 100%;
-      height: 8px;
-      background: #0f172a;
-      border-radius: 999px;
-      overflow: hidden;
-    }
-    .progress-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, #6366f1, #a855f7, #38bdf8);
-      border-radius: 999px;
-      transition: width 0.4s ease;
-    }
+    .timer-top { display: flex; justify-content: space-between; font-size: 14px; color: #c4b5fd; margin-bottom: 8px; }
+    .progress-track { width: 100%; height: 8px; background: #0f172a; border-radius: 999px; overflow: hidden; }
+    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #6366f1, #a855f7, #38bdf8); border-radius: 999px; transition: width 0.4s ease; }
 
-    .mode-bar {
+    .mode-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+    .mode-btns { display: flex; gap: 8px; }
+    .mode-btns button { margin-top: 0; padding: 8px 14px; font-size: 14px; }
+    .mode-btns button.active { background: #7c3aed; box-shadow: 0 0 0 2px #c4b5fd; }
+    .score-pill { background: #1e1b4b; border: 1px solid #4f46e5; padding: 6px 14px; border-radius: 999px; font-weight: bold; color: #c4b5fd; font-size: 14px; }
+
+    /* Topic Filter Tabs (Arabic/IT Flashcard Style) */
+    .filter-tabs {
       display: flex;
-      justify-content: space-between;
-      align-items: center;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 8px;
       margin-bottom: 14px;
     }
-    .mode-btns { display: flex; gap: 8px; }
-    .mode-btns button { margin-top: 0; padding: 8px 16px; }
-    .mode-btns button.active { background: #7c3aed; box-shadow: 0 0 0 2px #c4b5fd; }
-    .score-pill {
-      background: #1e1b4b;
-      border: 1px solid #4f46e5;
-      padding: 6px 14px;
+    .tab-btn {
+      margin-top: 0;
+      padding: 6px 12px;
+      font-size: 13px;
       border-radius: 999px;
-      font-weight: bold;
-      color: #c4b5fd;
+      background: #1e203d;
+      border: 1px solid #3f3d73;
+      color: #cbd5e1;
+    }
+    .tab-btn.active {
+      background: #4f46e5;
+      border-color: #a5b4fc;
+      color: #ffffff;
     }
 
+    /* Classic Najm / Arabic & IT Flashcard */
     .card {
-      background: #1e1b4b;
-      border-radius: 10px;
+      background: linear-gradient(145deg, #1b1c38, #16172e);
+      border-radius: 12px;
       padding: 16px;
       margin-bottom: 12px;
       cursor: pointer;
-      border: 1px solid #312e81;
+      border: 1px solid #38366b;
       transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
-      animation: fadeUp 0.45s ease both;
+      animation: fadeUp 0.4s ease both;
+      word-spacing: 0.04em;
     }
     .card:hover {
-      transform: translateY(-4px);
+      transform: translateY(-3px);
       border-color: #818cf8;
-      box-shadow: 0 10px 24px rgba(99, 102, 241, 0.22);
+      box-shadow: 0 10px 24px rgba(79, 70, 229, 0.2);
     }
-
-    .q { font-weight: bold; color: #e0e7ff; line-height: 1.5; }
-    .a { margin-top: 10px; color: #86efac; display: none; line-height: 1.5; }
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .q-badge {
+      display: inline-block;
+      background: #312e81;
+      color: #e0e7ff;
+      font-size: 12px;
+      font-weight: bold;
+      padding: 3px 10px;
+      border-radius: 6px;
+      border: 1px solid #4f46e5;
+    }
+    .topic-tag {
+      font-size: 12px;
+      color: #93c5fd;
+      background: rgba(59, 130, 246, 0.14);
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+    .q {
+      font-weight: bold;
+      color: #f1f5f9;
+      font-size: 16px;
+      line-height: 1.6;
+    }
+    .a {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed #3f3d73;
+      color: #86efac;
+      display: none;
+      font-size: 15px;
+      line-height: 1.7;
+      white-space: pre-line;
+    }
     .card.open .a { display: block; animation: fadeUp 0.25s ease; }
+    .tap-hint {
+      font-size: 12px;
+      color: #94a3b8;
+      margin-top: 8px;
+    }
+    .card.open .tap-hint { display: none; }
 
     .options { display: grid; gap: 8px; margin-top: 12px; }
     .opt-btn {
@@ -223,33 +202,26 @@
       text-align: inherit;
       margin-top: 0;
       font-size: 14px;
-      line-height: 1.4;
+      line-height: 1.5;
+      white-space: pre-line;
     }
     .opt-btn.correct { background: #14532d; border-color: #22c55e; color: #dcfce7; }
     .opt-btn.wrong { background: #7f1d1d; border-color: #ef4444; color: #fee2e2; }
 
     .deck-list { display: grid; gap: 8px; margin-top: 10px; }
-    .deck-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      background: #1e1b4b;
-      padding: 10px 14px;
-      border-radius: 8px;
-      border: 1px solid #312e81;
-      transition: transform 0.2s ease, border-color 0.2s ease;
-    }
-    .deck-item:hover {
-      transform: translateY(-2px);
-      border-color: #6366f1;
-    }
+    .deck-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; background: #1b1c38; padding: 10px 14px; border-radius: 8px; border: 1px solid #312e81; }
     .deck-meta { cursor: pointer; flex: 1; }
     .deck-title { font-weight: bold; color: #e0e7ff; }
     .deck-sub { font-size: 12px; color: #94a3b8; margin-top: 2px; }
-    #status { margin-bottom: 12px; color: #cbd5e1; font-size: 15px; }
+    #status { margin-bottom: 12px; color: #cbd5e1; font-size: 14px; }
     .rtl { direction: rtl; text-align: right; }
     .ltr { direction: ltr; text-align: left; }
+
+    @media (max-width: 600px) {
+      .q { font-size: 15px; line-height: 1.65; }
+      .a { font-size: 14px; }
+      .panel { padding: 14px; }
+    }
   </style>
 </head>
 <body>
@@ -274,7 +246,7 @@
   <div class="timer-box" id="timerBox">
     <div class="timer-top">
       <span id="timerLabel">Analyzing image...</span>
-      <span id="timerEstimate">Est. ~10s remaining</span>
+      <span id="timerEstimate">Est. ~12s remaining</span>
     </div>
     <div class="progress-track">
       <div class="progress-fill" id="progressFill"></div>
@@ -291,7 +263,8 @@
       </div>
       <div class="score-pill" id="scorePill" style="display:none;">Score: 0 / 0</div>
     </div>
-    <h3 id="deckHeading" style="margin:0 0 12px 0; color:#c4b5fd;"></h3>
+    <h3 id="deckHeading" style="margin:0 0 10px 0; color:#c4b5fd;"></h3>
+    <div class="filter-tabs" id="filterTabs"></div>
     <div id="results"></div>
   </div>
 
@@ -312,6 +285,7 @@
     const status = document.getElementById('status');
     const studyPanel = document.getElementById('studyPanel');
     const deckHeading = document.getElementById('deckHeading');
+    const filterTabs = document.getElementById('filterTabs');
     const results = document.getElementById('results');
     const flashcardModeBtn = document.getElementById('flashcardModeBtn');
     const quizModeBtn = document.getElementById('quizModeBtn');
@@ -324,8 +298,8 @@
     let mimeType = 'image/jpeg';
     let currentDeck = null;
     let currentMode = 'flashcards';
+    let activeTopic = 'ALL';
     let quizScore = 0;
-    let quizAnswered = 0;
     let timerInterval = null;
 
     function startTimer() {
@@ -343,9 +317,7 @@
         const pct = Math.min(92, (elapsed / estimatedTotal) * 90 + 8);
         progressFill.style.width = `${pct}%`;
         timerLabel.textContent = `Analyzing image... ${elapsed}s`;
-        timerEstimate.textContent = remaining > 0
-          ? `Est. ~${remaining}s remaining`
-          : 'Almost done...';
+        timerEstimate.textContent = remaining > 0 ? `Est. ~${remaining}s remaining` : 'Almost done...';
       }, 1000);
     }
 
@@ -355,20 +327,15 @@
         progressFill.style.width = '100%';
         timerLabel.textContent = 'Done!';
         timerEstimate.textContent = '';
-        setTimeout(() => {
-          timerBox.style.display = 'none';
-        }, 700);
+        setTimeout(() => { timerBox.style.display = 'none'; }, 700);
       } else {
         timerBox.style.display = 'none';
       }
     }
 
     function getSavedDecks() {
-      try {
-        return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
-      } catch {
-        return [];
-      }
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }
+      catch { return []; }
     }
 
     function saveDecks(decks) {
@@ -391,7 +358,6 @@
       decks.forEach((deck, index) => {
         const item = document.createElement('div');
         item.className = 'deck-item';
-
         const meta = document.createElement('div');
         meta.className = 'deck-meta ' + (deck.language === 'ar' || isArabic(deck.title) ? 'rtl' : 'ltr');
         meta.innerHTML = `<div class="deck-title">${deck.title}</div><div class="deck-sub">${deck.cards.length} cards • ${deck.date}</div>`;
@@ -401,8 +367,7 @@
         delBtn.className = 'danger';
         delBtn.textContent = 'Delete';
         delBtn.onclick = () => {
-          const updated = getSavedDecks().filter((_, i) => i !== index);
-          saveDecks(updated);
+          saveDecks(getSavedDecks().filter((_, i) => i !== index));
           renderSavedDecks();
         };
 
@@ -415,6 +380,7 @@
     function loadDeck(deck) {
       currentDeck = deck;
       currentMode = 'flashcards';
+      activeTopic = 'ALL';
       studyPanel.style.display = 'block';
       renderDeck();
     }
@@ -424,48 +390,86 @@
       const rtl = currentDeck.language === 'ar' || isArabic(currentDeck.title);
       deckHeading.textContent = currentDeck.title;
       deckHeading.className = rtl ? 'rtl' : 'ltr';
+      filterTabs.className = 'filter-tabs ' + (rtl ? 'rtl' : 'ltr');
       results.className = rtl ? 'rtl' : 'ltr';
       results.innerHTML = '';
+
+      // Build topic filter tabs
+      const topics = Array.from(new Set(currentDeck.cards.map(c => c.topic).filter(Boolean)));
+      filterTabs.innerHTML = '';
+      if (topics.length > 1) {
+        const allBtn = document.createElement('button');
+        allBtn.className = 'tab-btn' + (activeTopic === 'ALL' ? ' active' : '');
+        allBtn.textContent = rtl ? 'الكل' : 'All';
+        allBtn.onclick = () => { activeTopic = 'ALL'; renderDeck(); };
+        filterTabs.appendChild(allBtn);
+
+        topics.forEach(t => {
+          const btn = document.createElement('button');
+          btn.className = 'tab-btn' + (activeTopic === t ? ' active' : '');
+          btn.textContent = t;
+          btn.onclick = () => { activeTopic = t; renderDeck(); };
+          filterTabs.appendChild(btn);
+        });
+      }
+
+      const visibleCards = activeTopic === 'ALL'
+        ? currentDeck.cards
+        : currentDeck.cards.filter(c => c.topic === activeTopic);
 
       flashcardModeBtn.className = currentMode === 'flashcards' ? 'active' : 'secondary';
       quizModeBtn.className = currentMode === 'quiz' ? 'active' : 'secondary';
 
       if (currentMode === 'flashcards') {
         scorePill.style.display = 'none';
-        status.textContent = 'Tap any card to reveal the answer:';
-        currentDeck.cards.forEach((item, idx) => {
+        status.textContent = rtl ? 'اضغط على أي بطاقة لإظهار الإجابة:' : 'Tap any card to reveal the answer:';
+        visibleCards.forEach((item, idx) => {
           const card = document.createElement('div');
           card.className = 'card';
-          card.style.animationDelay = `${idx * 0.06}s`;
-          const qLabel = rtl ? 'س: ' : 'Q: ';
-          const aLabel = rtl ? 'ج: ' : 'A: ';
-          card.innerHTML = `<div class="q">${qLabel}${item.question}</div><div class="a">${aLabel}${item.answer}</div>`;
+          card.style.animationDelay = `${idx * 0.05}s`;
+          const badgeLabel = rtl ? `س${idx + 1}` : `Q${idx + 1}`;
+          const hintLabel = rtl ? 'اضغط لإظهار الإجابة' : 'Tap to reveal answer';
+          const topicHtml = item.topic ? `<span class="topic-tag">${item.topic}</span>` : '';
+          card.innerHTML = `
+            <div class="card-header">
+              <span class="q-badge">${badgeLabel}</span>
+              ${topicHtml}
+            </div>
+            <div class="q">${item.question}</div>
+            <div class="tap-hint">${hintLabel}</div>
+            <div class="a">${item.answer}</div>
+          `;
           card.onclick = () => card.classList.toggle('open');
           results.appendChild(card);
         });
       } else {
         quizScore = 0;
-        quizAnswered = 0;
         scorePill.style.display = 'inline-block';
-        scorePill.textContent = `Score: 0 / ${currentDeck.cards.length}`;
-        status.textContent = 'Select the correct answer for each question:';
+        scorePill.textContent = `Score: 0 / ${visibleCards.length}`;
+        status.textContent = rtl ? 'اختر الإجابة الصحيحة لكل سؤال:' : 'Select the correct answer for each question:';
 
-        currentDeck.cards.forEach((item, idx) => {
+        visibleCards.forEach((item, idx) => {
           const card = document.createElement('div');
           card.className = 'card';
-          card.style.animationDelay = `${idx * 0.06}s`;
+          card.style.animationDelay = `${idx * 0.05}s`;
           card.style.cursor = 'default';
+
+          const badgeLabel = rtl ? `س${idx + 1}` : `Q${idx + 1}`;
+          const topicHtml = item.topic ? `<span class="topic-tag">${item.topic}</span>` : '';
+          const header = document.createElement('div');
+          header.className = 'card-header';
+          header.innerHTML = `<span class="q-badge">${badgeLabel}</span>${topicHtml}`;
+          card.appendChild(header);
+
           const qDiv = document.createElement('div');
           qDiv.className = 'q';
-          qDiv.textContent = `${idx + 1}. ${item.question}`;
+          qDiv.textContent = item.question;
           card.appendChild(qDiv);
 
           const optBox = document.createElement('div');
           optBox.className = 'options';
 
-          const opts = Array.isArray(item.options) && item.options.length
-            ? [...item.options]
-            : [item.answer];
+          const opts = Array.isArray(item.options) && item.options.length ? [...item.options] : [item.answer];
           opts.sort(() => Math.random() - 0.5);
 
           let locked = false;
@@ -476,20 +480,16 @@
             btn.onclick = () => {
               if (locked) return;
               locked = true;
-              quizAnswered++;
-              const isCorrect = optText.trim() === item.answer.trim();
-              if (isCorrect) {
+              if (optText.trim() === item.answer.trim()) {
                 btn.classList.add('correct');
                 quizScore++;
               } else {
                 btn.classList.add('wrong');
                 Array.from(optBox.children).forEach(b => {
-                  if (b.textContent.trim() === item.answer.trim()) {
-                    b.classList.add('correct');
-                  }
+                  if (b.textContent.trim() === item.answer.trim()) b.classList.add('correct');
                 });
               }
-              scorePill.textContent = `Score: ${quizScore} / ${currentDeck.cards.length}`;
+              scorePill.textContent = `Score: ${quizScore} / ${visibleCards.length}`;
             };
             optBox.appendChild(btn);
           });
@@ -500,15 +500,8 @@
       }
     }
 
-    flashcardModeBtn.onclick = () => {
-      currentMode = 'flashcards';
-      renderDeck();
-    };
-
-    quizModeBtn.onclick = () => {
-      currentMode = 'quiz';
-      renderDeck();
-    };
+    flashcardModeBtn.onclick = () => { currentMode = 'flashcards'; renderDeck(); };
+    quizModeBtn.onclick = () => { currentMode = 'quiz'; renderDeck(); };
 
     imageInput.addEventListener('change', (e) => {
       const file = e.target.files[0];
