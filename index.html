@@ -13,15 +13,88 @@
       max-width: 760px;
       margin: 0 auto;
       padding: 20px;
+      position: relative;
+      overflow-x: hidden;
+      min-height: 100vh;
     }
-    h1 { text-align: center; color: #a78bfa; margin-bottom: 18px; }
+
+    /* Ambient floating background orbs */
+    .bg-orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(70px);
+      opacity: 0.22;
+      z-index: -1;
+      pointer-events: none;
+      animation: drift 14s ease-in-out infinite alternate;
+    }
+    .orb-1 {
+      width: 280px;
+      height: 280px;
+      background: #6366f1;
+      top: -60px;
+      left: -80px;
+    }
+    .orb-2 {
+      width: 260px;
+      height: 260px;
+      background: #a855f7;
+      bottom: -40px;
+      right: -60px;
+      animation-duration: 18s;
+      animation-delay: -4s;
+    }
+    .orb-3 {
+      width: 190px;
+      height: 190px;
+      background: #38bdf8;
+      top: 45%;
+      left: 60%;
+      opacity: 0.14;
+      animation-duration: 16s;
+      animation-delay: -2s;
+    }
+
+    @keyframes drift {
+      0% { transform: translate(0px, 0px) scale(1); }
+      50% { transform: translate(24px, -28px) scale(1.06); }
+      100% { transform: translate(-18px, 22px) scale(0.96); }
+    }
+
+    @keyframes floatTitle {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h1 {
+      text-align: center;
+      color: #c4b5fd;
+      margin-bottom: 18px;
+      animation: floatTitle 4.5s ease-in-out infinite;
+      text-shadow: 0 0 24px rgba(139, 92, 246, 0.35);
+    }
+
     .panel {
-      background: #171530;
+      background: rgba(23, 21, 48, 0.85);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       border: 1px solid #312e81;
       border-radius: 14px;
       padding: 20px;
       margin-bottom: 20px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
     }
+    .panel:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 38px rgba(79, 70, 229, 0.18);
+    }
+
     .upload-box {
       border: 2px dashed #6366f1;
       border-radius: 12px;
@@ -29,7 +102,14 @@
       text-align: center;
     }
     input[type="file"] { margin-top: 10px; color: #cbd5e1; max-width: 100%; }
-    img { max-width: 100%; max-height: 360px; border-radius: 8px; margin-top: 12px; display: none; }
+    img {
+      max-width: 100%;
+      max-height: 360px;
+      border-radius: 8px;
+      margin-top: 12px;
+      display: none;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
     .toggle-row {
       display: flex;
       align-items: center;
@@ -40,6 +120,7 @@
       color: #e2e8f0;
     }
     .toggle-row input { width: 18px; height: 18px; accent-color: #6366f1; cursor: pointer; }
+
     button {
       background: #6366f1;
       color: white;
@@ -49,10 +130,49 @@
       font-size: 15px;
       cursor: pointer;
       margin-top: 12px;
+      transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
     }
+    button:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(99, 102, 241, 0.4);
+    }
+    button:active:not(:disabled) { transform: translateY(0px); }
     button:disabled { opacity: 0.5; cursor: not-allowed; }
     button.secondary { background: #312e81; }
     button.danger { background: #7f1d1d; padding: 6px 12px; font-size: 13px; margin: 0; }
+
+    /* Estimated time & progress bar */
+    .timer-box {
+      display: none;
+      background: rgba(30, 27, 75, 0.85);
+      border: 1px solid #4338ca;
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      animation: fadeUp 0.3s ease;
+    }
+    .timer-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+      color: #c4b5fd;
+      margin-bottom: 8px;
+    }
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: #0f172a;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #6366f1, #a855f7, #38bdf8);
+      border-radius: 999px;
+      transition: width 0.4s ease;
+    }
+
     .mode-bar {
       display: flex;
       justify-content: space-between;
@@ -72,6 +192,7 @@
       font-weight: bold;
       color: #c4b5fd;
     }
+
     .card {
       background: #1e1b4b;
       border-radius: 10px;
@@ -79,10 +200,19 @@
       margin-bottom: 12px;
       cursor: pointer;
       border: 1px solid #312e81;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+      animation: fadeUp 0.45s ease both;
     }
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: #818cf8;
+      box-shadow: 0 10px 24px rgba(99, 102, 241, 0.22);
+    }
+
     .q { font-weight: bold; color: #e0e7ff; line-height: 1.5; }
     .a { margin-top: 10px; color: #86efac; display: none; line-height: 1.5; }
-    .card.open .a { display: block; }
+    .card.open .a { display: block; animation: fadeUp 0.25s ease; }
+
     .options { display: grid; gap: 8px; margin-top: 12px; }
     .opt-btn {
       background: #0f172a;
@@ -97,6 +227,7 @@
     }
     .opt-btn.correct { background: #14532d; border-color: #22c55e; color: #dcfce7; }
     .opt-btn.wrong { background: #7f1d1d; border-color: #ef4444; color: #fee2e2; }
+
     .deck-list { display: grid; gap: 8px; margin-top: 10px; }
     .deck-item {
       display: flex;
@@ -107,6 +238,11 @@
       padding: 10px 14px;
       border-radius: 8px;
       border: 1px solid #312e81;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .deck-item:hover {
+      transform: translateY(-2px);
+      border-color: #6366f1;
     }
     .deck-meta { cursor: pointer; flex: 1; }
     .deck-title { font-weight: bold; color: #e0e7ff; }
@@ -117,6 +253,10 @@
   </style>
 </head>
 <body>
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+  <div class="bg-orb orb-3"></div>
+
   <h1>Snap & Study Q&A</h1>
 
   <div class="panel upload-box">
@@ -129,6 +269,16 @@
       <span>Exact wording mode (keep definitions verbatim)</span>
     </label>
     <button id="generateBtn" disabled>Generate Q&A</button>
+  </div>
+
+  <div class="timer-box" id="timerBox">
+    <div class="timer-top">
+      <span id="timerLabel">Analyzing image...</span>
+      <span id="timerEstimate">Est. ~10s remaining</span>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
   </div>
 
   <div id="status"></div>
@@ -155,6 +305,10 @@
     const preview = document.getElementById('preview');
     const verbatimToggle = document.getElementById('verbatimToggle');
     const generateBtn = document.getElementById('generateBtn');
+    const timerBox = document.getElementById('timerBox');
+    const timerLabel = document.getElementById('timerLabel');
+    const timerEstimate = document.getElementById('timerEstimate');
+    const progressFill = document.getElementById('progressFill');
     const status = document.getElementById('status');
     const studyPanel = document.getElementById('studyPanel');
     const deckHeading = document.getElementById('deckHeading');
@@ -172,6 +326,42 @@
     let currentMode = 'flashcards';
     let quizScore = 0;
     let quizAnswered = 0;
+    let timerInterval = null;
+
+    function startTimer() {
+      const estimatedTotal = 12;
+      let elapsed = 0;
+      timerBox.style.display = 'block';
+      progressFill.style.width = '8%';
+      timerLabel.textContent = 'Analyzing image... 0s';
+      timerEstimate.textContent = `Est. ~${estimatedTotal}s remaining`;
+
+      clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        elapsed++;
+        const remaining = Math.max(0, estimatedTotal - elapsed);
+        const pct = Math.min(92, (elapsed / estimatedTotal) * 90 + 8);
+        progressFill.style.width = `${pct}%`;
+        timerLabel.textContent = `Analyzing image... ${elapsed}s`;
+        timerEstimate.textContent = remaining > 0
+          ? `Est. ~${remaining}s remaining`
+          : 'Almost done...';
+      }, 1000);
+    }
+
+    function stopTimer(success) {
+      clearInterval(timerInterval);
+      if (success) {
+        progressFill.style.width = '100%';
+        timerLabel.textContent = 'Done!';
+        timerEstimate.textContent = '';
+        setTimeout(() => {
+          timerBox.style.display = 'none';
+        }, 700);
+      } else {
+        timerBox.style.display = 'none';
+      }
+    }
 
     function getSavedDecks() {
       try {
@@ -243,9 +433,10 @@
       if (currentMode === 'flashcards') {
         scorePill.style.display = 'none';
         status.textContent = 'Tap any card to reveal the answer:';
-        currentDeck.cards.forEach(item => {
+        currentDeck.cards.forEach((item, idx) => {
           const card = document.createElement('div');
           card.className = 'card';
+          card.style.animationDelay = `${idx * 0.06}s`;
           const qLabel = rtl ? 'س: ' : 'Q: ';
           const aLabel = rtl ? 'ج: ' : 'A: ';
           card.innerHTML = `<div class="q">${qLabel}${item.question}</div><div class="a">${aLabel}${item.answer}</div>`;
@@ -262,6 +453,7 @@
         currentDeck.cards.forEach((item, idx) => {
           const card = document.createElement('div');
           card.className = 'card';
+          card.style.animationDelay = `${idx * 0.06}s`;
           card.style.cursor = 'default';
           const qDiv = document.createElement('div');
           qDiv.className = 'q';
@@ -345,8 +537,9 @@
     });
 
     generateBtn.addEventListener('click', async () => {
-      status.textContent = 'Analyzing image and generating deck...';
+      status.textContent = '';
       generateBtn.disabled = true;
+      startTimer();
 
       try {
         const res = await fetch('/api/generate', {
@@ -361,10 +554,12 @@
         const data = await res.json();
 
         if (!res.ok || !Array.isArray(data.cards)) {
+          stopTimer(false);
           status.textContent = 'Error: ' + (data.error || JSON.stringify(data));
           return;
         }
 
+        stopTimer(true);
         const newDeck = {
           title: data.title || 'Study Deck',
           language: data.language || (isArabic(data.cards[0]?.question) ? 'ar' : 'en'),
@@ -378,6 +573,7 @@
         renderSavedDecks();
         loadDeck(newDeck);
       } catch (err) {
+        stopTimer(false);
         status.textContent = 'Error: ' + err.message;
       } finally {
         generateBtn.disabled = false;
