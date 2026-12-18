@@ -100,18 +100,20 @@
     .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #6366f1, #a855f7, #38bdf8); border-radius: 999px; transition: width 0.4s ease; }
 
     .mode-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
-    .mode-btns { display: flex; gap: 8px; }
+    .mode-btns { display: flex; flex-wrap: wrap; gap: 8px; }
     .mode-btns button { margin-top: 0; padding: 8px 14px; font-size: 14px; }
     .mode-btns button.active { background: #7c3aed; box-shadow: 0 0 0 2px #c4b5fd; }
+    .star-tab-badge {
+      background: rgba(250, 204, 21, 0.18);
+      color: #fde047;
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-size: 12px;
+      margin-left: 4px;
+    }
     .score-pill { background: #1e1b4b; border: 1px solid #4f46e5; padding: 6px 14px; border-radius: 999px; font-weight: bold; color: #c4b5fd; font-size: 14px; }
 
-    /* Topic Filter Tabs (Arabic/IT Flashcard Style) */
-    .filter-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
+    .filter-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
     .tab-btn {
       margin-top: 0;
       padding: 6px 12px;
@@ -121,13 +123,9 @@
       border: 1px solid #3f3d73;
       color: #cbd5e1;
     }
-    .tab-btn.active {
-      background: #4f46e5;
-      border-color: #a5b4fc;
-      color: #ffffff;
-    }
+    .tab-btn.active { background: #4f46e5; border-color: #a5b4fc; color: #ffffff; }
 
-    /* Classic Najm / Arabic & IT Flashcard */
+    /* Standard List Card */
     .card {
       background: linear-gradient(145deg, #1b1c38, #16172e);
       border-radius: 12px;
@@ -139,18 +137,19 @@
       animation: fadeUp 0.4s ease both;
       word-spacing: 0.04em;
     }
-    .card:hover {
-      transform: translateY(-3px);
-      border-color: #818cf8;
-      box-shadow: 0 10px 24px rgba(79, 70, 229, 0.2);
-    }
+    .card:hover { transform: translateY(-3px); border-color: #818cf8; box-shadow: 0 10px 24px rgba(79, 70, 229, 0.2); }
+    .card.status-mastered { border-color: #22c55e; }
+    .card.status-learning { border-color: #f59e0b; }
+
     .card-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
-      margin-bottom: 8px;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
     }
+    .header-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .q-badge {
       display: inline-block;
       background: #312e81;
@@ -168,12 +167,27 @@
       padding: 2px 9px;
       border-radius: 999px;
     }
-    .q {
-      font-weight: bold;
-      color: #f1f5f9;
-      font-size: 16px;
-      line-height: 1.6;
+
+    /* Star / Mastered / Still Learning Buttons */
+    .status-actions { display: flex; align-items: center; gap: 6px; }
+    .icon-btn {
+      margin-top: 0;
+      padding: 4px 10px;
+      font-size: 13px;
+      border-radius: 7px;
+      background: #0f172a;
+      border: 1px solid #3f3d73;
+      color: #94a3b8;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
     }
+    .icon-btn:hover { transform: translateY(-1px); color: #f8fafc; }
+    .icon-btn.star.active { background: rgba(250, 204, 21, 0.16); border-color: #facc15; color: #fde047; }
+    .icon-btn.tick.active { background: rgba(34, 197, 94, 0.18); border-color: #22c55e; color: #86efac; }
+    .icon-btn.learn.active { background: rgba(245, 158, 11, 0.18); border-color: #f59e0b; color: #fcd34d; }
+
+    .q { font-weight: bold; color: #f1f5f9; font-size: 16px; line-height: 1.6; }
     .a {
       margin-top: 12px;
       padding-top: 10px;
@@ -185,12 +199,79 @@
       white-space: pre-line;
     }
     .card.open .a { display: block; animation: fadeUp 0.25s ease; }
-    .tap-hint {
-      font-size: 12px;
-      color: #94a3b8;
-      margin-top: 8px;
-    }
+    .tap-hint { font-size: 12px; color: #94a3b8; margin-top: 8px; }
     .card.open .tap-hint { display: none; }
+
+    /* 3D Flip Flashcards (Star / Revision Tab) */
+    .rev-stage {
+      perspective: 1200px;
+      margin: 12px auto 16px auto;
+      max-width: 620px;
+    }
+    .rev-card-3d {
+      position: relative;
+      width: 100%;
+      min-height: 250px;
+      transform-style: preserve-3d;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+    }
+    .rev-card-3d.flipped { transform: rotateY(180deg); }
+    .rev-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      background: linear-gradient(145deg, #22234a, #171833);
+      border: 1px solid #6366f1;
+      border-radius: 16px;
+      padding: 24px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.38);
+      overflow-y: auto;
+    }
+    .rev-face.back {
+      transform: rotateY(180deg);
+      background: linear-gradient(145deg, #1b2f2e, #151c33);
+      border-color: #22c55e;
+    }
+    .rev-label {
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #a5b4fc;
+      margin-bottom: 12px;
+      font-weight: bold;
+    }
+    .rev-face.back .rev-label { color: #86efac; }
+    .rev-text {
+      font-size: 18px;
+      line-height: 1.65;
+      color: #f8fafc;
+      white-space: pre-line;
+      word-spacing: 0.04em;
+    }
+    .rev-face.back .rev-text { color: #dcfce7; font-size: 16px; }
+    .rev-hint { font-size: 12px; color: #94a3b8; margin-top: 16px; }
+    .rev-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      max-width: 620px;
+      margin: 0 auto;
+    }
+    .rev-controls button { margin-top: 0; }
+    .empty-state {
+      text-align: center;
+      padding: 32px 16px;
+      color: #94a3b8;
+      line-height: 1.6;
+    }
 
     .options { display: grid; gap: 8px; margin-top: 12px; }
     .opt-btn {
@@ -221,6 +302,7 @@
       .q { font-size: 15px; line-height: 1.65; }
       .a { font-size: 14px; }
       .panel { padding: 14px; }
+      .rev-text { font-size: 16px; }
     }
   </style>
 </head>
@@ -260,6 +342,7 @@
       <div class="mode-btns">
         <button id="flashcardModeBtn" class="active">Flashcards</button>
         <button id="quizModeBtn" class="secondary">Quiz Mode</button>
+        <button id="revisionModeBtn" class="secondary">★ Revision <span class="star-tab-badge" id="starCountBadge">0</span></button>
       </div>
       <div class="score-pill" id="scorePill" style="display:none;">Score: 0 / 0</div>
     </div>
@@ -289,6 +372,8 @@
     const results = document.getElementById('results');
     const flashcardModeBtn = document.getElementById('flashcardModeBtn');
     const quizModeBtn = document.getElementById('quizModeBtn');
+    const revisionModeBtn = document.getElementById('revisionModeBtn');
+    const starCountBadge = document.getElementById('starCountBadge');
     const scorePill = document.getElementById('scorePill');
     const savedPanel = document.getElementById('savedPanel');
     const deckList = document.getElementById('deckList');
@@ -297,9 +382,11 @@
     let imageBase64 = '';
     let mimeType = 'image/jpeg';
     let currentDeck = null;
-    let currentMode = 'flashcards';
+    let currentDeckIndex = -1;
+    let currentMode = 'flashcards'; // 'flashcards' | 'quiz' | 'revision'
     let activeTopic = 'ALL';
     let quizScore = 0;
+    let revIndex = 0;
     let timerInterval = null;
 
     function startTimer() {
@@ -342,8 +429,26 @@
       localStorage.setItem(STORAGE_KEY, JSON.stringify(decks));
     }
 
+    function persistCurrentDeck() {
+      if (currentDeckIndex < 0 || !currentDeck) return;
+      const decks = getSavedDecks();
+      if (decks[currentDeckIndex]) {
+        decks[currentDeckIndex] = currentDeck;
+        saveDecks(decks);
+      }
+    }
+
     function isArabic(text) {
       return /[\u0600-\u06FF]/.test(text || '');
+    }
+
+    function updateStarBadge() {
+      if (!currentDeck) {
+        starCountBadge.textContent = '0';
+        return;
+      }
+      const count = currentDeck.cards.filter(c => c.starred).length;
+      starCountBadge.textContent = String(count);
     }
 
     function renderSavedDecks() {
@@ -358,16 +463,23 @@
       decks.forEach((deck, index) => {
         const item = document.createElement('div');
         item.className = 'deck-item';
+        const starredCount = (deck.cards || []).filter(c => c.starred).length;
         const meta = document.createElement('div');
         meta.className = 'deck-meta ' + (deck.language === 'ar' || isArabic(deck.title) ? 'rtl' : 'ltr');
-        meta.innerHTML = `<div class="deck-title">${deck.title}</div><div class="deck-sub">${deck.cards.length} cards • ${deck.date}</div>`;
-        meta.onclick = () => loadDeck(deck);
+        meta.innerHTML = `<div class="deck-title">${deck.title}</div><div class="deck-sub">${deck.cards.length} cards • ★ ${starredCount} • ${deck.date}</div>`;
+        meta.onclick = () => loadDeck(deck, index);
 
         const delBtn = document.createElement('button');
         delBtn.className = 'danger';
         delBtn.textContent = 'Delete';
         delBtn.onclick = () => {
-          saveDecks(getSavedDecks().filter((_, i) => i !== index));
+          const updated = getSavedDecks().filter((_, i) => i !== index);
+          saveDecks(updated);
+          if (currentDeckIndex === index) {
+            currentDeck = null;
+            currentDeckIndex = -1;
+            studyPanel.style.display = 'none';
+          }
           renderSavedDecks();
         };
 
@@ -377,12 +489,60 @@
       });
     }
 
-    function loadDeck(deck) {
+    function loadDeck(deck, index) {
       currentDeck = deck;
+      currentDeckIndex = index;
       currentMode = 'flashcards';
       activeTopic = 'ALL';
+      revIndex = 0;
       studyPanel.style.display = 'block';
+      updateStarBadge();
       renderDeck();
+    }
+
+    function makeStatusActions(cardObj, rtl) {
+      const wrap = document.createElement('div');
+      wrap.className = 'status-actions';
+
+      const starBtn = document.createElement('button');
+      starBtn.className = 'icon-btn star' + (cardObj.starred ? ' active' : '');
+      starBtn.title = rtl ? 'مهم للمراجعة' : 'Focus / Revision';
+      starBtn.textContent = '★';
+      starBtn.onclick = (e) => {
+        e.stopPropagation();
+        cardObj.starred = !cardObj.starred;
+        persistCurrentDeck();
+        updateStarBadge();
+        renderSavedDecks();
+        renderDeck();
+      };
+
+      const tickBtn = document.createElement('button');
+      tickBtn.className = 'icon-btn tick' + (cardObj.status === 'mastered' ? ' active' : '');
+      tickBtn.title = rtl ? 'تم الإتقان' : 'Mastered';
+      tickBtn.textContent = '✓';
+      tickBtn.onclick = (e) => {
+        e.stopPropagation();
+        cardObj.status = cardObj.status === 'mastered' ? '' : 'mastered';
+        persistCurrentDeck();
+        renderDeck();
+      };
+
+      const learnBtn = document.createElement('button');
+      learnBtn.className = 'icon-btn learn' + (cardObj.status === 'learning' ? ' active' : '');
+      learnBtn.title = rtl ? 'قيد المراجعة' : 'Still learning';
+      learnBtn.textContent = '✗';
+      learnBtn.onclick = (e) => {
+        e.stopPropagation();
+        cardObj.status = cardObj.status === 'learning' ? '' : 'learning';
+        persistCurrentDeck();
+        renderDeck();
+      };
+
+      wrap.appendChild(starBtn);
+      wrap.appendChild(tickBtn);
+      wrap.appendChild(learnBtn);
+      return wrap;
     }
 
     function renderDeck() {
@@ -394,186 +554,139 @@
       results.className = rtl ? 'rtl' : 'ltr';
       results.innerHTML = '';
 
-      // Build topic filter tabs
-      const topics = Array.from(new Set(currentDeck.cards.map(c => c.topic).filter(Boolean)));
-      filterTabs.innerHTML = '';
-      if (topics.length > 1) {
-        const allBtn = document.createElement('button');
-        allBtn.className = 'tab-btn' + (activeTopic === 'ALL' ? ' active' : '');
-        allBtn.textContent = rtl ? 'الكل' : 'All';
-        allBtn.onclick = () => { activeTopic = 'ALL'; renderDeck(); };
-        filterTabs.appendChild(allBtn);
+      updateStarBadge();
+      flashcardModeBtn.className = currentMode === 'flashcards' ? 'active' : 'secondary';
+      quizModeBtn.className = currentMode === 'quiz' ? 'active' : 'secondary';
+      revisionModeBtn.className = currentMode === 'revision' ? 'active' : 'secondary';
 
-        topics.forEach(t => {
-          const btn = document.createElement('button');
-          btn.className = 'tab-btn' + (activeTopic === t ? ' active' : '');
-          btn.textContent = t;
-          btn.onclick = () => { activeTopic = t; renderDeck(); };
-          filterTabs.appendChild(btn);
-        });
+      // Build topic filter tabs (hidden in 3D revision mode)
+      filterTabs.innerHTML = '';
+      if (currentMode !== 'revision') {
+        const topics = Array.from(new Set(currentDeck.cards.map(c => c.topic).filter(Boolean)));
+        if (topics.length > 1) {
+          const allBtn = document.createElement('button');
+          allBtn.className = 'tab-btn' + (activeTopic === 'ALL' ? ' active' : '');
+          allBtn.textContent = rtl ? 'الكل' : 'All';
+          allBtn.onclick = () => { activeTopic = 'ALL'; renderDeck(); };
+          filterTabs.appendChild(allBtn);
+
+          topics.forEach(t => {
+            const btn = document.createElement('button');
+            btn.className = 'tab-btn' + (activeTopic === t ? ' active' : '');
+            btn.textContent = t;
+            btn.onclick = () => { activeTopic = t; renderDeck(); };
+            filterTabs.appendChild(btn);
+          });
+        }
+      }
+
+      if (currentMode === 'revision') {
+        scorePill.style.display = 'none';
+        const starredCards = currentDeck.cards.filter(c => c.starred);
+        if (!starredCards.length) {
+          status.textContent = '';
+          results.innerHTML = `<div class="empty-state">${rtl
+            ? 'لا توجد أسئلة مميزة بنجمة بعد.<br/>اضغط على ★ بجانب أي سؤال لإضافته هنا ومراجعته ببطاقات ثلاثية الأبعاد.'
+            : 'No starred questions yet.<br/>Tap ★ next to any question to pin it here for 3D flashcard revision.'}</div>`;
+          return;
+        }
+
+        if (revIndex >= starredCards.length) revIndex = 0;
+        const item = starredCards[revIndex];
+        status.textContent = rtl
+          ? `بطاقة المراجعة ${revIndex + 1} من ${starredCards.length} — اضغط على البطاقة لقلبها:`
+          : `Revision card ${revIndex + 1} of ${starredCards.length} — tap card to flip:`;
+
+        const stage = document.createElement('div');
+        stage.className = 'rev-stage';
+
+        const card3d = document.createElement('div');
+        card3d.className = 'rev-card-3d';
+
+        const front = document.createElement('div');
+        front.className = 'rev-face front';
+        front.innerHTML = `
+          <div class="rev-label">${rtl ? '★ سؤال للمراجعة' : '★ Focus Question'}</div>
+          <div class="rev-text">${item.question}</div>
+          <div class="rev-hint">${rtl ? 'اضغط لإظهار الإجابة' : 'Tap to flip for answer'}</div>
+        `;
+
+        const back = document.createElement('div');
+        back.className = 'rev-face back';
+        back.innerHTML = `
+          <div class="rev-label">${rtl ? 'الإجابة' : 'Answer'}</div>
+          <div class="rev-text">${item.answer}</div>
+          <div class="rev-hint">${rtl ? 'اضغط للعودة للسؤال' : 'Tap to flip back'}</div>
+        `;
+
+        card3d.appendChild(front);
+        card3d.appendChild(back);
+        card3d.onclick = () => card3d.classList.toggle('flipped');
+        stage.appendChild(card3d);
+        results.appendChild(stage);
+
+        const controls = document.createElement('div');
+        controls.className = 'rev-controls';
+
+        const prevBtn = document.createElement('button');
+        prevBtn.className = 'secondary';
+        prevBtn.textContent = rtl ? '→ السابق' : '← Prev';
+        prevBtn.onclick = () => {
+          revIndex = (revIndex - 1 + starredCards.length) % starredCards.length;
+          renderDeck();
+        };
+
+        const unstarBtn = document.createElement('button');
+        unstarBtn.className = 'icon-btn star active';
+        unstarBtn.textContent = rtl ? '★ إزالة من المراجعة' : '★ Remove star';
+        unstarBtn.onclick = () => {
+          item.starred = false;
+          persistCurrentDeck();
+          renderSavedDecks();
+          renderDeck();
+        };
+
+        const nextBtn = document.createElement('button');
+        nextBtn.textContent = rtl ? 'التالي ←' : 'Next →';
+        nextBtn.onclick = () => {
+          revIndex = (revIndex + 1) % starredCards.length;
+          renderDeck();
+        };
+
+        controls.appendChild(prevBtn);
+        controls.appendChild(unstarBtn);
+        controls.appendChild(nextBtn);
+        results.appendChild(controls);
+        return;
       }
 
       const visibleCards = activeTopic === 'ALL'
         ? currentDeck.cards
         : currentDeck.cards.filter(c => c.topic === activeTopic);
 
-      flashcardModeBtn.className = currentMode === 'flashcards' ? 'active' : 'secondary';
-      quizModeBtn.className = currentMode === 'quiz' ? 'active' : 'secondary';
-
       if (currentMode === 'flashcards') {
         scorePill.style.display = 'none';
         status.textContent = rtl ? 'اضغط على أي بطاقة لإظهار الإجابة:' : 'Tap any card to reveal the answer:';
         visibleCards.forEach((item, idx) => {
           const card = document.createElement('div');
-          card.className = 'card';
-          card.style.animationDelay = `${idx * 0.05}s`;
-          const badgeLabel = rtl ? `س${idx + 1}` : `Q${idx + 1}`;
-          const hintLabel = rtl ? 'اضغط لإظهار الإجابة' : 'Tap to reveal answer';
-          const topicHtml = item.topic ? `<span class="topic-tag">${item.topic}</span>` : '';
-          card.innerHTML = `
-            <div class="card-header">
-              <span class="q-badge">${badgeLabel}</span>
-              ${topicHtml}
-            </div>
-            <div class="q">${item.question}</div>
-            <div class="tap-hint">${hintLabel}</div>
-            <div class="a">${item.answer}</div>
-          `;
-          card.onclick = () => card.classList.toggle('open');
-          results.appendChild(card);
-        });
-      } else {
-        quizScore = 0;
-        scorePill.style.display = 'inline-block';
-        scorePill.textContent = `Score: 0 / ${visibleCards.length}`;
-        status.textContent = rtl ? 'اختر الإجابة الصحيحة لكل سؤال:' : 'Select the correct answer for each question:';
+          card.className = 'card' + (item.status === 'mastered' ? ' status-mastered' : item.status === 'learning' ? ' status-learning' : '');
+          card.style.animationDelay = `${idx * 0.04}s`;
 
-        visibleCards.forEach((item, idx) => {
-          const card = document.createElement('div');
-          card.className = 'card';
-          card.style.animationDelay = `${idx * 0.05}s`;
-          card.style.cursor = 'default';
-
-          const badgeLabel = rtl ? `س${idx + 1}` : `Q${idx + 1}`;
-          const topicHtml = item.topic ? `<span class="topic-tag">${item.topic}</span>` : '';
           const header = document.createElement('div');
           header.className = 'card-header';
-          header.innerHTML = `<span class="q-badge">${badgeLabel}</span>${topicHtml}`;
-          card.appendChild(header);
+
+          const left = document.createElement('div');
+          left.className = 'header-left';
+          const badgeLabel = rtl ? `س${idx + 1}` : `Q${idx + 1}`;
+          left.innerHTML = `<span class="q-badge">${badgeLabel}</span>${item.topic ? `<span class="topic-tag">${item.topic}</span>` : ''}`;
+
+          header.appendChild(left);
+          header.appendChild(makeStatusActions(item, rtl));
 
           const qDiv = document.createElement('div');
           qDiv.className = 'q';
           qDiv.textContent = item.question;
-          card.appendChild(qDiv);
 
-          const optBox = document.createElement('div');
-          optBox.className = 'options';
-
-          const opts = Array.isArray(item.options) && item.options.length ? [...item.options] : [item.answer];
-          opts.sort(() => Math.random() - 0.5);
-
-          let locked = false;
-          opts.forEach(optText => {
-            const btn = document.createElement('button');
-            btn.className = 'opt-btn';
-            btn.textContent = optText;
-            btn.onclick = () => {
-              if (locked) return;
-              locked = true;
-              if (optText.trim() === item.answer.trim()) {
-                btn.classList.add('correct');
-                quizScore++;
-              } else {
-                btn.classList.add('wrong');
-                Array.from(optBox.children).forEach(b => {
-                  if (b.textContent.trim() === item.answer.trim()) b.classList.add('correct');
-                });
-              }
-              scorePill.textContent = `Score: ${quizScore} / ${visibleCards.length}`;
-            };
-            optBox.appendChild(btn);
-          });
-
-          card.appendChild(optBox);
-          results.appendChild(card);
-        });
-      }
-    }
-
-    flashcardModeBtn.onclick = () => { currentMode = 'flashcards'; renderDeck(); };
-    quizModeBtn.onclick = () => { currentMode = 'quiz'; renderDeck(); };
-
-    imageInput.addEventListener('change', (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        const img = new Image();
-        img.onload = () => {
-          const canvas = document.createElement('canvas');
-          const maxW = 1200;
-          const scale = Math.min(1, maxW / img.width);
-          canvas.width = img.width * scale;
-          canvas.height = img.height * scale;
-          canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
-
-          const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.8);
-          preview.src = compressedDataUrl;
-          preview.style.display = 'inline-block';
-          imageBase64 = compressedDataUrl.split(',')[1];
-          mimeType = 'image/jpeg';
-          generateBtn.disabled = false;
-        };
-        img.src = reader.result;
-      };
-      reader.readAsDataURL(file);
-    });
-
-    generateBtn.addEventListener('click', async () => {
-      status.textContent = '';
-      generateBtn.disabled = true;
-      startTimer();
-
-      try {
-        const res = await fetch('/api/generate', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            imageBase64,
-            mimeType,
-            verbatim: verbatimToggle.checked
-          })
-        });
-        const data = await res.json();
-
-        if (!res.ok || !Array.isArray(data.cards)) {
-          stopTimer(false);
-          status.textContent = 'Error: ' + (data.error || JSON.stringify(data));
-          return;
-        }
-
-        stopTimer(true);
-        const newDeck = {
-          title: data.title || 'Study Deck',
-          language: data.language || (isArabic(data.cards[0]?.question) ? 'ar' : 'en'),
-          date: new Date().toLocaleDateString(),
-          cards: data.cards
-        };
-
-        const decks = getSavedDecks();
-        decks.unshift(newDeck);
-        saveDecks(decks);
-        renderSavedDecks();
-        loadDeck(newDeck);
-      } catch (err) {
-        stopTimer(false);
-        status.textContent = 'Error: ' + err.message;
-      } finally {
-        generateBtn.disabled = false;
-      }
-    });
-
-    renderSavedDecks();
-  </script>
-</body>
-</html>
+          const hintDiv = document.createElement('div');
+          hintDiv.className = 'tap-hint';
+          hintDiv.textContent = rtl ? 'اضغط لإظهار الإجابة' : 'Tap to reveal
