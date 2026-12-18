@@ -7,6 +7,7 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%236366f1'/%3E%3Cstop offset='100%25' stop-color='%23a855f7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial,sans-serif' font-weight='bold' font-size='28' fill='%23ffffff'%3ESE%3C/text%3E%3Ccircle cx='50' cy='15' r='4' fill='%23fde047'/%3E%3C/svg%3E" />
   <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%236366f1'/%3E%3Cstop offset='100%25' stop-color='%23a855f7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' rx='42' fill='url(%23g)'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial,sans-serif' font-weight='bold' font-size='78' fill='%23ffffff'%3ESE%3C/text%3E%3Ccircle cx='140' cy='42' r='11' fill='%23fde047'/%3E%3C/svg%3E" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     * { box-sizing: border-box; }
     body {
@@ -48,13 +49,33 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
+    .top-bar {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+      font-size: 13px;
+    }
+    .user-pill {
+      background: rgba(30, 27, 75, 0.85);
+      border: 1px solid #4338ca;
+      color: #c4b5fd;
+      padding: 5px 12px;
+      border-radius: 999px;
+      max-width: 240px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
     h1 {
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 12px;
       color: #c4b5fd;
-      margin-bottom: 18px;
+      margin: 6px 0 18px 0;
       animation: floatTitle 4.5s ease-in-out infinite;
       text-shadow: 0 0 24px rgba(139, 92, 246, 0.35);
     }
@@ -95,6 +116,47 @@
     button.exam-btn { background: #9333ea; border: 1px solid #c084fc; color: #faf5ff; }
     button.small-btn { margin-top: 0; padding: 6px 11px; font-size: 12px; }
 
+    /* Auth Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 6, 15, 0.78);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      background: #15162a;
+      border: 1px solid #4f46e5;
+      border-radius: 16px;
+      padding: 24px;
+      width: 100%;
+      max-width: 390px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+      animation: fadeUp 0.25s ease;
+    }
+    .modal-card h2 { margin: 0 0 6px 0; color: #e0e7ff; font-size: 20px; }
+    .modal-sub { font-size: 13px; color: #94a3b8; margin-bottom: 16px; }
+    .auth-tabs { display: flex; gap: 8px; margin-bottom: 14px; }
+    .auth-tabs button { flex: 1; margin-top: 0; }
+    .auth-field { margin-bottom: 12px; }
+    .auth-field label { display: block; font-size: 12px; color: #c4b5fd; margin-bottom: 4px; }
+    .auth-field input {
+      width: 100%;
+      background: #0f172a;
+      color: #f1f5f9;
+      border: 1px solid #475569;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 14px;
+    }
+    #authMsg { font-size: 13px; margin-top: 10px; min-height: 18px; }
+
     .timer-box {
       display: none;
       background: rgba(30, 27, 75, 0.85);
@@ -108,7 +170,6 @@
     .progress-track { width: 100%; height: 8px; background: #0f172a; border-radius: 999px; overflow: hidden; }
     .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #6366f1, #a855f7, #38bdf8); border-radius: 999px; transition: width 0.4s ease; }
 
-    /* Mastery Progress Bar */
     .mastery-box {
       background: rgba(15, 23, 42, 0.65);
       border: 1px solid #312e81;
@@ -136,7 +197,6 @@
     .m-seg { height: 100%; transition: width 0.35s ease; }
     .m-mastered { background: #22c55e; }
     .m-learning { background: #f59e0b; }
-    .m-starred { background: #facc15; }
 
     .mode-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
     .mode-btns { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -247,7 +307,6 @@
     .tap-hint { font-size: 12px; color: #94a3b8; margin-top: 8px; }
     .card.open .tap-hint { display: none; }
 
-    /* Inline Editor & Modal */
     .edit-form { display: grid; gap: 8px; margin-top: 8px; cursor: default; }
     .edit-form label { font-size: 12px; color: #a5b4fc; font-weight: bold; }
     .edit-form input, .edit-form textarea {
@@ -263,7 +322,6 @@
     .edit-form textarea { min-height: 64px; resize: vertical; }
     .edit-actions { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; }
 
-    /* 3D Flip Revision */
     .rev-stage { perspective: 1200px; margin: 12px auto 16px auto; max-width: 620px; touch-action: pan-y; }
     .rev-card-3d {
       position: relative;
@@ -305,7 +363,6 @@
     .rev-controls button { margin-top: 0; }
     .empty-state { text-align: center; padding: 32px 16px; color: #94a3b8; line-height: 1.6; }
 
-    /* Quiz / Mock Exam Options */
     .options { display: grid; gap: 8px; margin-top: 12px; }
     .opt-btn {
       background: #0f172a;
@@ -348,6 +405,8 @@
     }
 
     .saved-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+    .sync-tag { font-size: 11px; padding: 2px 8px; border-radius: 999px; background: rgba(34, 197, 94, 0.16); color: #86efac; border: 1px solid #22c55e; margin-left: 6px; }
+    .sync-tag.local { background: rgba(148, 163, 184, 0.16); color: #cbd5e1; border-color: #475569; }
     .backup-btns { display: flex; gap: 6px; flex-wrap: wrap; }
     .deck-list { display: grid; gap: 8px; margin-top: 10px; }
     .deck-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; background: #1b1c38; padding: 10px 14px; border-radius: 8px; border: 1px solid #312e81; }
@@ -358,7 +417,6 @@
     .rtl { direction: rtl; text-align: right; }
     .ltr { direction: ltr; text-align: left; }
 
-    /* PDF Test Preview */
     #testSheet {
       display: none;
       background: #ffffff;
@@ -412,6 +470,38 @@
   <div class="bg-orb orb-2"></div>
   <div class="bg-orb orb-3"></div>
 
+  <!-- Top Account Bar -->
+  <div class="top-bar" id="topBar">
+    <span class="user-pill" id="userPill" style="display:none;"></span>
+    <button id="openAuthBtn" class="secondary small-btn">Sign Up / Log In</button>
+    <button id="logoutBtn" class="secondary small-btn" style="display:none;">Log Out</button>
+  </div>
+
+  <!-- Auth Modal -->
+  <div class="modal-backdrop" id="authModal">
+    <div class="modal-card">
+      <h2>Study Easier Account</h2>
+      <div class="modal-sub">Sync your decks across iPad, phone, and laptop.</div>
+      <div class="auth-tabs">
+        <button id="tabLoginBtn" class="active">Log In</button>
+        <button id="tabSignupBtn" class="secondary">Sign Up</button>
+      </div>
+      <div class="auth-field">
+        <label>Email</label>
+        <input type="email" id="authEmail" placeholder="you@example.com" />
+      </div>
+      <div class="auth-field">
+        <label>Password</label>
+        <input type="password" id="authPassword" placeholder="At least 6 characters" />
+      </div>
+      <div style="display:flex; gap:8px;">
+        <button id="authSubmitBtn" style="flex:1; margin-top:4px;">Log In</button>
+        <button id="authCloseBtn" class="secondary" style="margin-top:4px;">Cancel</button>
+      </div>
+      <div id="authMsg"></div>
+    </div>
+  </div>
+
   <h1>
     <svg width="42" height="42" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0;">
       <defs>
@@ -442,7 +532,7 @@
   <div class="timer-box" id="timerBox">
     <div class="timer-top">
       <span id="timerLabel">Analyzing image...</span>
-      <span id="timerEstimate">Est. ~12s remaining</span>
+      <span id="timerEstimate">Est. ~15s remaining</span>
     </div>
     <div class="progress-track">
       <div class="progress-fill" id="progressFill"></div>
@@ -450,7 +540,6 @@
   </div>
 
   <div id="status"></div>
-
   <div id="testSheet"></div>
 
   <div class="panel" id="studyPanel" style="display:none;">
@@ -482,7 +571,7 @@
 
   <div class="panel" id="savedPanel">
     <div class="saved-header">
-      <h3 style="margin:0; color:#a78bfa;">Saved Decks</h3>
+      <h3 style="margin:0; color:#a78bfa;">Saved Decks <span id="syncBadge" class="sync-tag local">Local</span></h3>
       <div class="backup-btns">
         <button id="exportBtn" class="secondary small-btn">⬇️ Export JSON</button>
         <button id="importBtn" class="secondary small-btn">⬆️ Import JSON</button>
@@ -493,6 +582,28 @@
   </div>
 
   <script>
+    // ---- Supabase Configuration ----
+    const SUPABASE_URL = 'https://npnccxoknmxpgnawdzmn.supabase.co';
+    const SUPABASE_ANON_KEY = 'sb_publishable_lnJoNnoPGU88-kzg3Lhl1w__kB4bzNe';
+    const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    let currentUser = null;
+    let authMode = 'login'; // 'login' | 'signup'
+    let cachedDecks = [];
+
+    const userPill = document.getElementById('userPill');
+    const openAuthBtn = document.getElementById('openAuthBtn');
+    const logoutBtn = document.getElementById('logoutBtn');
+    const authModal = document.getElementById('authModal');
+    const tabLoginBtn = document.getElementById('tabLoginBtn');
+    const tabSignupBtn = document.getElementById('tabSignupBtn');
+    const authEmail = document.getElementById('authEmail');
+    const authPassword = document.getElementById('authPassword');
+    const authSubmitBtn = document.getElementById('authSubmitBtn');
+    const authCloseBtn = document.getElementById('authCloseBtn');
+    const authMsg = document.getElementById('authMsg');
+    const syncBadge = document.getElementById('syncBadge');
+
     const imageInput = document.getElementById('imageInput');
     const preview = document.getElementById('preview');
     const verbatimToggle = document.getElementById('verbatimToggle');
@@ -518,7 +629,6 @@
     const generateTestBtn = document.getElementById('generateTestBtn');
     const starCountBadge = document.getElementById('starCountBadge');
     const scorePill = document.getElementById('scorePill');
-    const savedPanel = document.getElementById('savedPanel');
     const deckList = document.getElementById('deckList');
     const exportBtn = document.getElementById('exportBtn');
     const importBtn = document.getElementById('importBtn');
@@ -529,21 +639,187 @@
     let mimeType = 'image/jpeg';
     let currentDeck = null;
     let currentDeckIndex = -1;
-    let currentMode = 'flashcards'; // flashcards | quiz | exam | revision
+    let currentMode = 'flashcards';
     let activeTopic = 'ALL';
-    let revFilter = 'starred'; // starred | learning | all
+    let revFilter = 'starred';
     let editingCardRef = null;
     let quizScore = 0;
     let revIndex = 0;
     let timerInterval = null;
 
-    // Mock Exam State
     let examInterval = null;
     let examSecondsLeft = 0;
     let examSubmitted = false;
-    let examAnswers = {}; // idx -> chosen option string
-    let examOptionsCache = {}; // idx -> shuffled options array
+    let examAnswers = {};
+    let examOptionsCache = {};
 
+    // ---- Auth UI ----
+    function setAuthMode(mode) {
+      authMode = mode;
+      tabLoginBtn.className = mode === 'login' ? 'active' : 'secondary';
+      tabSignupBtn.className = mode === 'signup' ? 'active' : 'secondary';
+      authSubmitBtn.textContent = mode === 'login' ? 'Log In' : 'Create Account';
+      authMsg.textContent = '';
+    }
+
+    tabLoginBtn.onclick = () => setAuthMode('login');
+    tabSignupBtn.onclick = () => setAuthMode('signup');
+    openAuthBtn.onclick = () => { authMsg.textContent = ''; authModal.classList.add('open'); };
+    authCloseBtn.onclick = () => authModal.classList.remove('open');
+
+    authSubmitBtn.onclick = async () => {
+      const email = authEmail.value.trim();
+      const password = authPassword.value;
+      if (!email || password.length < 6) {
+        authMsg.style.color = '#fca5a5';
+        authMsg.textContent = 'Enter a valid email and password (6+ characters).';
+        return;
+      }
+      authSubmitBtn.disabled = true;
+      authMsg.style.color = '#cbd5e1';
+      authMsg.textContent = 'Please wait...';
+
+      if (authMode === 'signup') {
+        const { data, error } = await sb.auth.signUp({ email, password });
+        if (error) {
+          authMsg.style.color = '#fca5a5';
+          authMsg.textContent = error.message;
+        } else if (data.session) {
+          authModal.classList.remove('open');
+        } else {
+          authMsg.style.color = '#86efac';
+          authMsg.textContent = 'Account created! Check your email to confirm, then log in.';
+        }
+      } else {
+        const { error } = await sb.auth.signInWithPassword({ email, password });
+        if (error) {
+          authMsg.style.color = '#fca5a5';
+          authMsg.textContent = error.message;
+        } else {
+          authModal.classList.remove('open');
+        }
+      }
+      authSubmitBtn.disabled = false;
+    };
+
+    logoutBtn.onclick = async () => {
+      await sb.auth.signOut();
+    };
+
+    function updateAuthUI() {
+      if (currentUser) {
+        userPill.textContent = currentUser.email;
+        userPill.style.display = 'inline-block';
+        openAuthBtn.style.display = 'none';
+        logoutBtn.style.display = 'inline-block';
+        syncBadge.textContent = 'Cloud Synced';
+        syncBadge.className = 'sync-tag';
+      } else {
+        userPill.style.display = 'none';
+        openAuthBtn.style.display = 'inline-block';
+        logoutBtn.style.display = 'none';
+        syncBadge.textContent = 'Local Only';
+        syncBadge.className = 'sync-tag local';
+      }
+    }
+
+    // ---- Cloud + Local Storage Layer ----
+    function getLocalDecks() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }
+      catch { return []; }
+    }
+
+    function saveLocalDecks(decks) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(decks));
+    }
+
+    async function fetchDecks() {
+      if (currentUser) {
+        const { data, error } = await sb
+          .from('decks')
+          .select('*')
+          .order('created_at', { ascending: false });
+        if (!error && Array.isArray(data)) {
+          cachedDecks = data.map(row => ({
+            id: row.id,
+            title: row.title || 'Study Deck',
+            language: row.language || 'en',
+            date: row.date || new Date(row.created_at).toLocaleDateString(),
+            cards: Array.isArray(row.cards) ? row.cards : []
+          }));
+          renderSavedDecks();
+          return;
+        }
+      }
+      cachedDecks = getLocalDecks();
+      renderSavedDecks();
+    }
+
+    async function createDeck(deckObj) {
+      if (currentUser) {
+        const { data, error } = await sb
+          .from('decks')
+          .insert([{
+            user_id: currentUser.id,
+            title: deckObj.title,
+            language: deckObj.language,
+            date: deckObj.date,
+            cards: deckObj.cards
+          }])
+          .select()
+          .single();
+        if (!error && data) {
+          deckObj.id = data.id;
+        }
+      }
+      cachedDecks.unshift(deckObj);
+      if (!currentUser) saveLocalDecks(cachedDecks);
+      renderSavedDecks();
+      return deckObj;
+    }
+
+    async function persistCurrentDeck() {
+      if (currentDeckIndex < 0 || !currentDeck) return;
+      cachedDecks[currentDeckIndex] = currentDeck;
+      if (currentUser && currentDeck.id) {
+        await sb
+          .from('decks')
+          .update({
+            title: currentDeck.title,
+            language: currentDeck.language,
+            cards: currentDeck.cards
+          })
+          .eq('id', currentDeck.id);
+      } else {
+        saveLocalDecks(cachedDecks);
+      }
+    }
+
+    async function deleteDeckAt(index) {
+      const target = cachedDecks[index];
+      if (!target) return;
+      if (currentUser && target.id) {
+        await sb.from('decks').delete().eq('id', target.id);
+      }
+      cachedDecks.splice(index, 1);
+      if (!currentUser) saveLocalDecks(cachedDecks);
+      if (currentDeckIndex === index) {
+        stopExamTimer();
+        currentDeck = null;
+        currentDeckIndex = -1;
+        studyPanel.style.display = 'none';
+        testSheet.style.display = 'none';
+      }
+      renderSavedDecks();
+    }
+
+    sb.auth.onAuthStateChange((_event, session) => {
+      currentUser = session?.user || null;
+      updateAuthUI();
+      fetchDecks();
+    });
+
+    // ---- Helpers ----
     function stripNum(txt) {
       return (txt || '').replace(/^\s*\d+[\.\-\)]\s*/, '').trim();
     }
@@ -587,24 +863,6 @@
       examInterval = null;
     }
 
-    function getSavedDecks() {
-      try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }
-      catch { return []; }
-    }
-
-    function saveDecks(decks) {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(decks));
-    }
-
-    function persistCurrentDeck() {
-      if (currentDeckIndex < 0 || !currentDeck) return;
-      const decks = getSavedDecks();
-      if (decks[currentDeckIndex]) {
-        decks[currentDeckIndex] = currentDeck;
-        saveDecks(decks);
-      }
-    }
-
     function updateStarBadge() {
       if (!currentDeck) { starCountBadge.textContent = '0'; return; }
       starCountBadge.textContent = String(currentDeck.cards.filter(c => c.starred).length);
@@ -621,7 +879,6 @@
       const learning = currentDeck.cards.filter(c => c.status === 'learning').length;
       const starred = currentDeck.cards.filter(c => c.starred).length;
       const pctM = Math.round((mastered / total) * 100);
-      const pctL = Math.round((learning / total) * 100);
 
       masteryStats.innerHTML = `
         <span style="color:#86efac;">✓ Mastered: <strong>${mastered}/${total}</strong> (${pctM}%)</span>
@@ -636,9 +893,8 @@
 
     // Export / Import JSON
     exportBtn.onclick = () => {
-      const decks = getSavedDecks();
-      if (!decks.length) { alert('No decks saved yet to export.'); return; }
-      const blob = new Blob([JSON.stringify(decks, null, 2)], { type: 'application/json' });
+      if (!cachedDecks.length) { alert('No decks saved yet to export.'); return; }
+      const blob = new Blob([JSON.stringify(cachedDecks, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
@@ -652,15 +908,20 @@
       const file = e.target.files[0];
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = () => {
+      reader.onload = async () => {
         try {
           const parsed = JSON.parse(reader.result);
           const imported = Array.isArray(parsed) ? parsed : [parsed];
           const valid = imported.filter(d => d && Array.isArray(d.cards));
           if (!valid.length) { alert('No valid decks found in that JSON file.'); return; }
-          const existing = getSavedDecks();
-          saveDecks([...valid, ...existing]);
-          renderSavedDecks();
+          for (const d of valid) {
+            await createDeck({
+              title: d.title || 'Imported Deck',
+              language: d.language || 'en',
+              date: d.date || new Date().toLocaleDateString(),
+              cards: d.cards
+            });
+          }
           alert(`Imported ${valid.length} deck(s) successfully!`);
         } catch (err) {
           alert('Invalid JSON file: ' + err.message);
@@ -671,14 +932,13 @@
     };
 
     function renderSavedDecks() {
-      const decks = getSavedDecks();
       deckList.innerHTML = '';
-      if (!decks.length) {
+      if (!cachedDecks.length) {
         deckList.innerHTML = '<div style="font-size:13px; color:#94a3b8; text-align:center; padding:8px;">No saved decks yet. Upload a photo or import a JSON backup.</div>';
         return;
       }
 
-      decks.forEach((deck, index) => {
+      cachedDecks.forEach((deck, index) => {
         const item = document.createElement('div');
         item.className = 'deck-item';
         const starredCount = (deck.cards || []).filter(c => c.starred).length;
@@ -690,17 +950,7 @@
         const delBtn = document.createElement('button');
         delBtn.className = 'danger';
         delBtn.textContent = 'Delete';
-        delBtn.onclick = () => {
-          saveDecks(getSavedDecks().filter((_, i) => i !== index));
-          if (currentDeckIndex === index) {
-            stopExamTimer();
-            currentDeck = null;
-            currentDeckIndex = -1;
-            studyPanel.style.display = 'none';
-            testSheet.style.display = 'none';
-          }
-          renderSavedDecks();
-        };
+        delBtn.onclick = () => deleteDeckAt(index);
 
         item.appendChild(meta);
         item.appendChild(delBtn);
@@ -723,7 +973,6 @@
       renderDeck();
     }
 
-    // Manual Add Card
     addCardBtn.onclick = () => {
       if (!currentDeck) return;
       if (addCardContainer.style.display === 'block') {
@@ -829,7 +1078,7 @@
       examAnswers = {};
       examOptionsCache = {};
       const cards = activeTopic === 'ALL' ? currentDeck.cards : currentDeck.cards.filter(c => c.topic === activeTopic);
-      examSecondsLeft = Math.max(60, cards.length * 60); // 1 minute per question
+      examSecondsLeft = Math.max(60, cards.length * 60);
 
       cards.forEach((item, idx) => {
         const opts = Array.isArray(item.options) && item.options.length ? [...item.options] : [item.answer];
@@ -866,7 +1115,6 @@
       btn.textContent = 'Generating PDF...';
 
       window.scrollTo(0, 0);
-
       const safeTitle = (currentDeck?.title || 'Study_Easier_Test').replace(/[^a-zA-Z0-9\u0600-\u06FF_-]+/g, '_');
 
       const opt = {
@@ -1032,7 +1280,6 @@
       examModeBtn.className = currentMode === 'exam' ? 'exam-btn active' : 'exam-btn';
       revisionModeBtn.className = currentMode === 'revision' ? 'active' : 'secondary';
 
-      // Topic / Revision Filter Tabs
       filterTabs.innerHTML = '';
       if (currentMode === 'revision') {
         const revChoices = [
@@ -1066,7 +1313,6 @@
         }
       }
 
-      // 3D REVISION MODE (with Filter + Swipe)
       if (currentMode === 'revision') {
         scorePill.style.display = 'none';
         let revCards = currentDeck.cards;
@@ -1112,7 +1358,6 @@
         card3d.appendChild(back);
         card3d.onclick = () => card3d.classList.toggle('flipped');
 
-        // Swipe Support
         let touchStartX = 0;
         stage.addEventListener('touchstart', (e) => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
         stage.addEventListener('touchend', (e) => {
@@ -1153,7 +1398,6 @@
         ? currentDeck.cards
         : currentDeck.cards.filter(c => c.topic === activeTopic);
 
-      // TIMED MOCK EXAM MODE
       if (currentMode === 'exam') {
         scorePill.style.display = 'none';
         let correctCount = 0;
@@ -1239,7 +1483,6 @@
         return;
       }
 
-      // FLASHCARDS MODE (with Inline Edit)
       if (currentMode === 'flashcards') {
         scorePill.style.display = 'none';
         status.textContent = rtl ? 'اضغط على أي بطاقة لإظهار الإجابة:' : 'Tap any card to reveal the answer:';
@@ -1315,7 +1558,6 @@
           results.appendChild(card);
         });
       } else {
-        // QUIZ MODE
         quizScore = 0;
         scorePill.style.display = 'inline-block';
         scorePill.textContent = `Score: 0 / ${visibleCards.length}`;
@@ -1441,10 +1683,7 @@
           cards: data.cards.map(c => ({ ...c, starred: false, status: '' }))
         };
 
-        const decks = getSavedDecks();
-        decks.unshift(newDeck);
-        saveDecks(decks);
-        renderSavedDecks();
+        await createDeck(newDeck);
         loadDeck(newDeck, 0);
       } catch (err) {
         stopTimer(false);
@@ -1454,8 +1693,8 @@
       }
     });
 
-    renderSavedDecks();
+    // Initial load
+    fetchDecks();
   </script>
 </body>
 </html>
-
