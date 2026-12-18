@@ -13,7 +13,7 @@
       font-family: Arial, sans-serif;
       background: #0d0e1c;
       color: #f1f5f9;
-      max-width: 780px;
+      max-width: 820px;
       margin: 0 auto;
       padding: 20px 16px;
       position: relative;
@@ -73,25 +73,27 @@
     .upload-box { border: 2px dashed #6366f1; border-radius: 12px; padding: 20px; text-align: center; }
     input[type="file"] { margin-top: 10px; color: #cbd5e1; max-width: 100%; }
     img { max-width: 100%; max-height: 360px; border-radius: 8px; margin-top: 12px; display: none; }
-    .toggle-row { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 14px; font-size: 14px; color: #e2e8f0; }
+    .toggle-row { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 14px; font-size: 14px; color: #e2e8f0; cursor: pointer; }
     .toggle-row input { width: 18px; height: 18px; accent-color: #6366f1; cursor: pointer; }
 
     button {
       background: #6366f1;
       color: white;
       border: none;
-      padding: 10px 18px;
+      padding: 10px 16px;
       border-radius: 8px;
-      font-size: 15px;
+      font-size: 14px;
       cursor: pointer;
-      margin-top: 12px;
+      margin-top: 10px;
       transition: transform 0.2s ease, background 0.2s ease;
     }
     button:hover:not(:disabled) { transform: translateY(-2px); }
     button:disabled { opacity: 0.5; cursor: not-allowed; }
-    button.secondary { background: #26294b; color: #cbd5e1; }
+    button.secondary { background: #26294b; color: #cbd5e1; border: 1px solid #3f3d73; }
     button.danger { background: #7f1d1d; padding: 6px 12px; font-size: 13px; margin: 0; }
     button.test-btn { background: #0f766e; border: 1px solid #14b8a6; color: #f0fdfa; }
+    button.exam-btn { background: #9333ea; border: 1px solid #c084fc; color: #faf5ff; }
+    button.small-btn { margin-top: 0; padding: 6px 11px; font-size: 12px; }
 
     .timer-box {
       display: none;
@@ -106,20 +108,58 @@
     .progress-track { width: 100%; height: 8px; background: #0f172a; border-radius: 999px; overflow: hidden; }
     .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #6366f1, #a855f7, #38bdf8); border-radius: 999px; transition: width 0.4s ease; }
 
-    .mode-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
-    .mode-btns { display: flex; flex-wrap: wrap; gap: 8px; }
-    .mode-btns button { margin-top: 0; padding: 8px 14px; font-size: 14px; }
+    /* Mastery Progress Bar */
+    .mastery-box {
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid #312e81;
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+    }
+    .mastery-stats {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 12px;
+      color: #cbd5e1;
+      margin-bottom: 6px;
+    }
+    .mastery-track {
+      width: 100%;
+      height: 8px;
+      background: #1e293b;
+      border-radius: 999px;
+      overflow: hidden;
+      display: flex;
+    }
+    .m-seg { height: 100%; transition: width 0.35s ease; }
+    .m-mastered { background: #22c55e; }
+    .m-learning { background: #f59e0b; }
+    .m-starred { background: #facc15; }
+
+    .mode-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .mode-btns { display: flex; flex-wrap: wrap; gap: 6px; }
+    .mode-btns button { margin-top: 0; padding: 7px 12px; font-size: 13px; }
     .mode-btns button.active { background: #7c3aed; box-shadow: 0 0 0 2px #c4b5fd; }
     .star-tab-badge {
       background: rgba(250, 204, 21, 0.18);
       color: #fde047;
-      padding: 1px 7px;
+      padding: 1px 6px;
       border-radius: 999px;
-      font-size: 12px;
-      margin-left: 4px;
+      font-size: 11px;
+      margin-left: 3px;
     }
-    .score-pill { background: #1e1b4b; border: 1px solid #4f46e5; padding: 6px 14px; border-radius: 999px; font-weight: bold; color: #c4b5fd; font-size: 14px; }
+    .score-pill { background: #1e1b4b; border: 1px solid #4f46e5; padding: 6px 14px; border-radius: 999px; font-weight: bold; color: #c4b5fd; font-size: 13px; }
 
+    .heading-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
     .filter-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
     .tab-btn {
       margin-top: 0;
@@ -140,10 +180,10 @@
       cursor: pointer;
       border: 1px solid #38366b;
       transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
-      animation: fadeUp 0.4s ease both;
+      animation: fadeUp 0.35s ease both;
       word-spacing: 0.04em;
     }
-    .card:hover { transform: translateY(-3px); border-color: #818cf8; box-shadow: 0 10px 24px rgba(79, 70, 229, 0.2); }
+    .card:hover { transform: translateY(-2px); border-color: #818cf8; box-shadow: 0 10px 24px rgba(79, 70, 229, 0.2); }
     .card.status-mastered { border-color: #22c55e; }
     .card.status-learning { border-color: #f59e0b; }
 
@@ -174,10 +214,10 @@
       border-radius: 999px;
     }
 
-    .status-actions { display: flex; align-items: center; gap: 6px; }
+    .status-actions { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
     .icon-btn {
       margin-top: 0;
-      padding: 4px 10px;
+      padding: 4px 9px;
       font-size: 13px;
       border-radius: 7px;
       background: #0f172a;
@@ -207,11 +247,28 @@
     .tap-hint { font-size: 12px; color: #94a3b8; margin-top: 8px; }
     .card.open .tap-hint { display: none; }
 
-    .rev-stage { perspective: 1200px; margin: 12px auto 16px auto; max-width: 620px; }
+    /* Inline Editor & Modal */
+    .edit-form { display: grid; gap: 8px; margin-top: 8px; cursor: default; }
+    .edit-form label { font-size: 12px; color: #a5b4fc; font-weight: bold; }
+    .edit-form input, .edit-form textarea {
+      width: 100%;
+      background: #0f172a;
+      color: #f1f5f9;
+      border: 1px solid #475569;
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+    }
+    .edit-form textarea { min-height: 64px; resize: vertical; }
+    .edit-actions { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; }
+
+    /* 3D Flip Revision */
+    .rev-stage { perspective: 1200px; margin: 12px auto 16px auto; max-width: 620px; touch-action: pan-y; }
     .rev-card-3d {
       position: relative;
       width: 100%;
-      min-height: 250px;
+      min-height: 260px;
       transform-style: preserve-3d;
       transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
       cursor: pointer;
@@ -243,11 +300,12 @@
     .rev-face.back .rev-label { color: #86efac; }
     .rev-text { font-size: 18px; line-height: 1.65; color: #f8fafc; white-space: pre-line; word-spacing: 0.04em; }
     .rev-face.back .rev-text { color: #dcfce7; font-size: 16px; }
-    .rev-hint { font-size: 12px; color: #94a3b8; margin-top: 16px; }
-    .rev-controls { display: flex; justify-content: space-between; align-items: center; gap: 10px; max-width: 620px; margin: 0 auto; }
+    .rev-hint { font-size: 12px; color: #94a3b8; margin-top: 14px; }
+    .rev-controls { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; max-width: 620px; margin: 0 auto; }
     .rev-controls button { margin-top: 0; }
     .empty-state { text-align: center; padding: 32px 16px; color: #94a3b8; line-height: 1.6; }
 
+    /* Quiz / Mock Exam Options */
     .options { display: grid; gap: 8px; margin-top: 12px; }
     .opt-btn {
       background: #0f172a;
@@ -261,9 +319,36 @@
       line-height: 1.5;
       white-space: pre-line;
     }
+    .opt-btn.selected { background: #312e81; border-color: #818cf8; color: #e0e7ff; }
     .opt-btn.correct { background: #14532d; border-color: #22c55e; color: #dcfce7; }
     .opt-btn.wrong { background: #7f1d1d; border-color: #ef4444; color: #fee2e2; }
 
+    .exam-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: rgba(88, 28, 135, 0.25);
+      border: 1px solid #a855f7;
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+    }
+    .exam-timer { font-size: 16px; font-weight: bold; color: #fde047; }
+    .exam-summary {
+      background: rgba(20, 83, 45, 0.25);
+      border: 1px solid #22c55e;
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin-bottom: 14px;
+      text-align: center;
+      font-size: 15px;
+      color: #dcfce7;
+    }
+
+    .saved-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+    .backup-btns { display: flex; gap: 6px; flex-wrap: wrap; }
     .deck-list { display: grid; gap: 8px; margin-top: 10px; }
     .deck-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; background: #1b1c38; padding: 10px 14px; border-radius: 8px; border: 1px solid #312e81; }
     .deck-meta { cursor: pointer; flex: 1; }
@@ -273,6 +358,7 @@
     .rtl { direction: rtl; text-align: right; }
     .ltr { direction: ltr; text-align: left; }
 
+    /* PDF Test Preview */
     #testSheet {
       display: none;
       background: #ffffff;
@@ -292,63 +378,24 @@
       padding-bottom: 12px;
       border-bottom: 1px solid #cbd5e1;
     }
+    .test-toolbar-right { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
     .test-toolbar button { margin-top: 0; }
-    #pdfContent {
-      background: #ffffff;
-      color: #111827;
-      padding: 6px 4px;
-    }
-    .test-header {
-      border-bottom: 2px solid #111827;
-      padding-bottom: 12px;
-      margin-bottom: 18px;
-    }
+    .pdf-toggle { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: #1e293b; cursor: pointer; }
+    .pdf-toggle input { width: 16px; height: 16px; accent-color: #0f766e; cursor: pointer; }
+    #pdfContent { background: #ffffff; color: #111827; padding: 6px 4px; }
+    .test-header { border-bottom: 2px solid #111827; padding-bottom: 12px; margin-bottom: 18px; }
     .test-header h2 { margin: 0 0 8px 0; font-size: 22px; color: #0f172a; }
-    .test-meta-row {
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 16px;
-      font-size: 14px;
-      color: #334155;
-      margin-top: 10px;
-    }
-    .test-section-title {
-      font-size: 16px;
-      font-weight: bold;
-      color: #0f172a;
-      background: #f1f5f9;
-      padding: 6px 12px;
-      border-left: 4px solid #334155;
-      margin: 18px 0 12px 0;
-    }
-    #testSheet.rtl .test-section-title {
-      border-left: none;
-      border-right: 4px solid #334155;
-    }
-    .test-q {
-      margin-bottom: 16px;
-      page-break-inside: avoid;
-      break-inside: avoid;
-    }
-    .test-q-text {
-      font-weight: bold;
-      font-size: 15px;
-      line-height: 1.5;
-      margin-bottom: 6px;
-      color: #0f172a;
-    }
+    .test-meta-row { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; font-size: 14px; color: #334155; margin-top: 10px; }
+    .test-section-title { font-size: 16px; font-weight: bold; color: #0f172a; background: #f1f5f9; padding: 6px 12px; border-left: 4px solid #334155; margin: 18px 0 12px 0; }
+    #testSheet.rtl .test-section-title { border-left: none; border-right: 4px solid #334155; }
+    .test-q { margin-bottom: 16px; page-break-inside: avoid; break-inside: avoid; }
+    .test-q-text { font-weight: bold; font-size: 15px; line-height: 1.5; margin-bottom: 6px; color: #0f172a; }
     .test-opts { list-style: none; padding: 0; margin: 4px 0 0 18px; }
     #testSheet.rtl .test-opts { margin: 4px 18px 0 0; }
     .test-opts li { font-size: 14px; margin-bottom: 5px; line-height: 1.45; color: #1e293b; }
     .write-lines { margin-top: 8px; }
     .write-line { border-bottom: 1px dashed #64748b; height: 26px; width: 100%; }
-    .answer-key-page {
-      margin-top: 24px;
-      padding-top: 8px;
-      page-break-before: always;
-      break-before: page;
-    }
+    .answer-key-page { margin-top: 24px; padding-top: 8px; page-break-before: always; break-before: page; }
     .key-item { font-size: 13px; line-height: 1.55; margin-bottom: 8px; white-space: pre-line; color: #1e293b; }
 
     @media (max-width: 600px) {
@@ -411,18 +458,37 @@
       <div class="mode-btns">
         <button id="flashcardModeBtn" class="active">Flashcards</button>
         <button id="quizModeBtn" class="secondary">Quiz Mode</button>
+        <button id="examModeBtn" class="exam-btn">⏱️ Mock Exam</button>
         <button id="revisionModeBtn" class="secondary">★ Revision <span class="star-tab-badge" id="starCountBadge">0</span></button>
         <button id="generateTestBtn" class="test-btn">📄 Generate Test</button>
       </div>
       <div class="score-pill" id="scorePill" style="display:none;">Score: 0 / 0</div>
     </div>
-    <h3 id="deckHeading" style="margin:0 0 10px 0; color:#c4b5fd;"></h3>
+
+    <div class="mastery-box" id="masteryBox">
+      <div class="mastery-stats" id="masteryStats"></div>
+      <div class="mastery-track" id="masteryTrack"></div>
+    </div>
+
+    <div class="heading-row">
+      <h3 id="deckHeading" style="margin:0; color:#c4b5fd;"></h3>
+      <button id="addCardBtn" class="secondary small-btn">+ Add Card</button>
+    </div>
+
+    <div id="addCardContainer" style="display:none; margin-bottom:14px;"></div>
     <div class="filter-tabs" id="filterTabs"></div>
     <div id="results"></div>
   </div>
 
-  <div class="panel" id="savedPanel" style="display:none;">
-    <h3 style="margin:0 0 6px 0; color:#a78bfa;">Saved Decks</h3>
+  <div class="panel" id="savedPanel">
+    <div class="saved-header">
+      <h3 style="margin:0; color:#a78bfa;">Saved Decks</h3>
+      <div class="backup-btns">
+        <button id="exportBtn" class="secondary small-btn">⬇️ Export JSON</button>
+        <button id="importBtn" class="secondary small-btn">⬆️ Import JSON</button>
+        <input type="file" id="importInput" accept=".json,application/json" style="display:none;" />
+      </div>
+    </div>
     <div class="deck-list" id="deckList"></div>
   </div>
 
@@ -438,41 +504,61 @@
     const status = document.getElementById('status');
     const testSheet = document.getElementById('testSheet');
     const studyPanel = document.getElementById('studyPanel');
+    const masteryStats = document.getElementById('masteryStats');
+    const masteryTrack = document.getElementById('masteryTrack');
     const deckHeading = document.getElementById('deckHeading');
+    const addCardBtn = document.getElementById('addCardBtn');
+    const addCardContainer = document.getElementById('addCardContainer');
     const filterTabs = document.getElementById('filterTabs');
     const results = document.getElementById('results');
     const flashcardModeBtn = document.getElementById('flashcardModeBtn');
     const quizModeBtn = document.getElementById('quizModeBtn');
+    const examModeBtn = document.getElementById('examModeBtn');
     const revisionModeBtn = document.getElementById('revisionModeBtn');
     const generateTestBtn = document.getElementById('generateTestBtn');
     const starCountBadge = document.getElementById('starCountBadge');
     const scorePill = document.getElementById('scorePill');
     const savedPanel = document.getElementById('savedPanel');
     const deckList = document.getElementById('deckList');
+    const exportBtn = document.getElementById('exportBtn');
+    const importBtn = document.getElementById('importBtn');
+    const importInput = document.getElementById('importInput');
 
     const STORAGE_KEY = 'snap_study_decks_v1';
     let imageBase64 = '';
     let mimeType = 'image/jpeg';
     let currentDeck = null;
     let currentDeckIndex = -1;
-    let currentMode = 'flashcards';
+    let currentMode = 'flashcards'; // flashcards | quiz | exam | revision
     let activeTopic = 'ALL';
+    let revFilter = 'starred'; // starred | learning | all
+    let editingCardRef = null;
     let quizScore = 0;
     let revIndex = 0;
     let timerInterval = null;
+
+    // Mock Exam State
+    let examInterval = null;
+    let examSecondsLeft = 0;
+    let examSubmitted = false;
+    let examAnswers = {}; // idx -> chosen option string
+    let examOptionsCache = {}; // idx -> shuffled options array
 
     function stripNum(txt) {
       return (txt || '').replace(/^\s*\d+[\.\-\)]\s*/, '').trim();
     }
 
+    function isArabic(text) {
+      return /[\u0600-\u06FF]/.test(text || '');
+    }
+
     function startTimer() {
-      const estimatedTotal = 12;
+      const estimatedTotal = 15;
       let elapsed = 0;
       timerBox.style.display = 'block';
       progressFill.style.width = '8%';
       timerLabel.textContent = 'Analyzing image... 0s';
       timerEstimate.textContent = `Est. ~${estimatedTotal}s remaining`;
-
       clearInterval(timerInterval);
       timerInterval = setInterval(() => {
         elapsed++;
@@ -496,6 +582,11 @@
       }
     }
 
+    function stopExamTimer() {
+      clearInterval(examInterval);
+      examInterval = null;
+    }
+
     function getSavedDecks() {
       try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }
       catch { return []; }
@@ -514,20 +605,78 @@
       }
     }
 
-    function isArabic(text) {
-      return /[\u0600-\u06FF]/.test(text || '');
-    }
-
     function updateStarBadge() {
       if (!currentDeck) { starCountBadge.textContent = '0'; return; }
       starCountBadge.textContent = String(currentDeck.cards.filter(c => c.starred).length);
     }
 
+    function updateMasteryBar() {
+      if (!currentDeck || !currentDeck.cards.length) {
+        masteryStats.innerHTML = '';
+        masteryTrack.innerHTML = '';
+        return;
+      }
+      const total = currentDeck.cards.length;
+      const mastered = currentDeck.cards.filter(c => c.status === 'mastered').length;
+      const learning = currentDeck.cards.filter(c => c.status === 'learning').length;
+      const starred = currentDeck.cards.filter(c => c.starred).length;
+      const pctM = Math.round((mastered / total) * 100);
+      const pctL = Math.round((learning / total) * 100);
+
+      masteryStats.innerHTML = `
+        <span style="color:#86efac;">✓ Mastered: <strong>${mastered}/${total}</strong> (${pctM}%)</span>
+        <span style="color:#fcd34d;">✗ Still learning: <strong>${learning}</strong></span>
+        <span style="color:#fde047;">★ Starred: <strong>${starred}</strong></span>
+      `;
+      masteryTrack.innerHTML = `
+        <div class="m-seg m-mastered" style="width:${(mastered / total) * 100}%;"></div>
+        <div class="m-seg m-learning" style="width:${(learning / total) * 100}%;"></div>
+      `;
+    }
+
+    // Export / Import JSON
+    exportBtn.onclick = () => {
+      const decks = getSavedDecks();
+      if (!decks.length) { alert('No decks saved yet to export.'); return; }
+      const blob = new Blob([JSON.stringify(decks, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `Study_Easier_Decks_${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    };
+
+    importBtn.onclick = () => importInput.click();
+    importInput.onchange = (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          const imported = Array.isArray(parsed) ? parsed : [parsed];
+          const valid = imported.filter(d => d && Array.isArray(d.cards));
+          if (!valid.length) { alert('No valid decks found in that JSON file.'); return; }
+          const existing = getSavedDecks();
+          saveDecks([...valid, ...existing]);
+          renderSavedDecks();
+          alert(`Imported ${valid.length} deck(s) successfully!`);
+        } catch (err) {
+          alert('Invalid JSON file: ' + err.message);
+        }
+        importInput.value = '';
+      };
+      reader.readAsText(file);
+    };
+
     function renderSavedDecks() {
       const decks = getSavedDecks();
-      if (!decks.length) { savedPanel.style.display = 'none'; return; }
-      savedPanel.style.display = 'block';
       deckList.innerHTML = '';
+      if (!decks.length) {
+        deckList.innerHTML = '<div style="font-size:13px; color:#94a3b8; text-align:center; padding:8px;">No saved decks yet. Upload a photo or import a JSON backup.</div>';
+        return;
+      }
 
       decks.forEach((deck, index) => {
         const item = document.createElement('div');
@@ -544,6 +693,7 @@
         delBtn.onclick = () => {
           saveDecks(getSavedDecks().filter((_, i) => i !== index));
           if (currentDeckIndex === index) {
+            stopExamTimer();
             currentDeck = null;
             currentDeckIndex = -1;
             studyPanel.style.display = 'none';
@@ -559,10 +709,13 @@
     }
 
     function loadDeck(deck, index) {
+      stopExamTimer();
       currentDeck = deck;
       currentDeckIndex = index;
       currentMode = 'flashcards';
       activeTopic = 'ALL';
+      editingCardRef = null;
+      addCardContainer.style.display = 'none';
       revIndex = 0;
       testSheet.style.display = 'none';
       studyPanel.style.display = 'block';
@@ -570,9 +723,62 @@
       renderDeck();
     }
 
+    // Manual Add Card
+    addCardBtn.onclick = () => {
+      if (!currentDeck) return;
+      if (addCardContainer.style.display === 'block') {
+        addCardContainer.style.display = 'none';
+        return;
+      }
+      const rtl = currentDeck.language === 'ar' || isArabic(currentDeck.title);
+      addCardContainer.style.display = 'block';
+      addCardContainer.className = 'card ' + (rtl ? 'rtl' : 'ltr');
+      addCardContainer.style.cursor = 'default';
+      addCardContainer.innerHTML = `
+        <div class="edit-form">
+          <label>${rtl ? 'الموضوع (اختياري)' : 'Topic (optional)'}</label>
+          <input id="newTopic" placeholder="${rtl ? 'مثال: التعريفات' : 'e.g., Definitions'}" />
+          <label>${rtl ? 'السؤال' : 'Question'}</label>
+          <textarea id="newQ" placeholder="${rtl ? 'اكتب السؤال هنا...' : 'Enter question...'}"></textarea>
+          <label>${rtl ? 'الإجابة' : 'Answer'}</label>
+          <textarea id="newA" placeholder="${rtl ? 'اكتب الإجابة هنا...' : 'Enter answer...'}"></textarea>
+          <label>${rtl ? 'خيارات إضافية للاختيار من متعدد (سطر لكل خيار، اختياري)' : 'Extra MCQ choices (one per line, optional)'}</label>
+          <textarea id="newOpts" placeholder="${rtl ? 'خيار خاطئ 1\nخيار خاطئ 2\nخيار خاطئ 3' : 'Distractor 1\nDistractor 2\nDistractor 3'}"></textarea>
+          <div class="edit-actions">
+            <button id="cancelNewBtn" class="secondary small-btn">${rtl ? 'إلغاء' : 'Cancel'}</button>
+            <button id="saveNewBtn" class="test-btn small-btn">${rtl ? 'إضافة البطاقة' : 'Save Card'}</button>
+          </div>
+        </div>
+      `;
+      document.getElementById('cancelNewBtn').onclick = () => { addCardContainer.style.display = 'none'; };
+      document.getElementById('saveNewBtn').onclick = () => {
+        const q = document.getElementById('newQ').value.trim();
+        const a = document.getElementById('newA').value.trim();
+        const topic = document.getElementById('newTopic').value.trim();
+        const extra = document.getElementById('newOpts').value.split('\n').map(s => s.trim()).filter(Boolean);
+        if (!q || !a) { alert('Please enter both a question and an answer.'); return; }
+        const opts = [a, ...extra.filter(o => o !== a)].slice(0, 4);
+        currentDeck.cards.push({ topic, question: q, answer: a, options: opts, starred: false, status: '' });
+        persistCurrentDeck();
+        addCardContainer.style.display = 'none';
+        renderSavedDecks();
+        renderDeck();
+      };
+    };
+
     function makeStatusActions(cardObj, rtl) {
       const wrap = document.createElement('div');
       wrap.className = 'status-actions';
+
+      const editBtn = document.createElement('button');
+      editBtn.className = 'icon-btn';
+      editBtn.title = rtl ? 'تعديل' : 'Edit card';
+      editBtn.textContent = '✎';
+      editBtn.onclick = (e) => {
+        e.stopPropagation();
+        editingCardRef = editingCardRef === cardObj ? null : cardObj;
+        renderDeck();
+      };
 
       const starBtn = document.createElement('button');
       starBtn.className = 'icon-btn star' + (cardObj.starred ? ' active' : '');
@@ -582,7 +788,6 @@
         e.stopPropagation();
         cardObj.starred = !cardObj.starred;
         persistCurrentDeck();
-        updateStarBadge();
         renderSavedDecks();
         renderDeck();
       };
@@ -609,10 +814,48 @@
         renderDeck();
       };
 
+      wrap.appendChild(editBtn);
       wrap.appendChild(starBtn);
       wrap.appendChild(tickBtn);
       wrap.appendChild(learnBtn);
       return wrap;
+    }
+
+    function startMockExam() {
+      if (!currentDeck || !currentDeck.cards.length) return;
+      stopExamTimer();
+      currentMode = 'exam';
+      examSubmitted = false;
+      examAnswers = {};
+      examOptionsCache = {};
+      const cards = activeTopic === 'ALL' ? currentDeck.cards : currentDeck.cards.filter(c => c.topic === activeTopic);
+      examSecondsLeft = Math.max(60, cards.length * 60); // 1 minute per question
+
+      cards.forEach((item, idx) => {
+        const opts = Array.isArray(item.options) && item.options.length ? [...item.options] : [item.answer];
+        opts.sort(() => Math.random() - 0.5);
+        examOptionsCache[idx] = opts;
+      });
+
+      examInterval = setInterval(() => {
+        if (examSubmitted) { stopExamTimer(); return; }
+        examSecondsLeft--;
+        const el = document.getElementById('examTimerDisplay');
+        if (el) el.textContent = formatTime(examSecondsLeft);
+        if (examSecondsLeft <= 0) {
+          stopExamTimer();
+          examSubmitted = true;
+          renderDeck();
+        }
+      }, 1000);
+
+      renderDeck();
+    }
+
+    function formatTime(sec) {
+      const m = Math.floor(Math.max(0, sec) / 60);
+      const s = Math.max(0, sec) % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
     }
 
     async function downloadTestAsPdf(btn) {
@@ -630,13 +873,7 @@
         margin: [12, 12, 16, 12],
         filename: `${safeTitle}.pdf`,
         image: { type: 'jpeg', quality: 0.98 },
-        html2canvas: {
-          scale: 2,
-          useCORS: true,
-          scrollX: 0,
-          scrollY: 0,
-          backgroundColor: '#ffffff'
-        },
+        html2canvas: { scale: 2, useCORS: true, scrollX: 0, scrollY: 0, backgroundColor: '#ffffff' },
         jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
         pagebreak: { mode: ['avoid-all', 'css', 'legacy'] }
       };
@@ -650,8 +887,6 @@
 
         for (let i = 1; i <= totalPages; i++) {
           pdf.setPage(i);
-
-          // Very faint, see-through centered watermark on every page
           if (pdf.GState) {
             pdf.saveGraphicsState();
             pdf.setGState(new pdf.GState({ opacity: 0.06 }));
@@ -666,15 +901,12 @@
             pdf.restoreGraphicsState();
           }
 
-          // Footer on every page
           pdf.setDrawColor(203, 213, 225);
           pdf.line(12, pageHeight - 12, pageWidth - 12, pageHeight - 12);
           pdf.setTextColor(100, 116, 139);
           pdf.setFont('helvetica', 'normal');
           pdf.setFontSize(9);
-          pdf.text('© 2026 Study Easier  •  All rights reserved', pageWidth / 2, pageHeight - 7, {
-            align: 'center'
-          });
+          pdf.text('© 2026 Study Easier  •  All rights reserved', pageWidth / 2, pageHeight - 7, { align: 'center' });
         }
 
         pdf.save(`${safeTitle}.pdf`);
@@ -689,9 +921,9 @@
     function buildPrintableTest() {
       if (!currentDeck || !currentDeck.cards.length) return;
       const rtl = currentDeck.language === 'ar' || isArabic(currentDeck.title);
-      const cards = activeTopic === 'ALL'
-        ? currentDeck.cards
-        : currentDeck.cards.filter(c => c.topic === activeTopic);
+      const cards = activeTopic === 'ALL' ? currentDeck.cards : currentDeck.cards.filter(c => c.topic === activeTopic);
+      const includeKeyEl = document.getElementById('includeKeyToggle');
+      const includeKey = includeKeyEl ? includeKeyEl.checked : true;
 
       const total = cards.length;
       const mcqCount = Math.max(1, Math.ceil(total * 0.65));
@@ -706,9 +938,7 @@
       let keyHtml = '';
 
       mcqCards.forEach((item, idx) => {
-        const opts = Array.isArray(item.options) && item.options.length
-          ? [...item.options]
-          : [item.answer];
+        const opts = Array.isArray(item.options) && item.options.length ? [...item.options] : [item.answer];
         opts.sort(() => Math.random() - 0.5);
         const correctIdx = opts.findIndex(o => o.trim() === item.answer.trim());
         const correctLetter = correctIdx >= 0 ? letters[correctIdx] : '';
@@ -734,14 +964,17 @@
             <div class="write-line"></div>
           </div>
         </div>`;
-
         keyHtml += `<div class="key-item"><strong>${qNum}.</strong> ${item.answer}</div>`;
       });
 
       testSheet.innerHTML = `
         <div class="test-toolbar">
           <strong style="color:#0f172a;">${rtl ? 'معاينة الاختبار للتحميل (PDF)' : 'Test PDF Preview'}</strong>
-          <div style="display:flex; gap:8px;">
+          <div class="test-toolbar-right">
+            <label class="pdf-toggle">
+              <input type="checkbox" id="includeKeyToggle" ${includeKey ? 'checked' : ''} />
+              <span>${rtl ? 'تضمين نموذج الإجابة' : 'Include Answer Key'}</span>
+            </label>
             <button id="downloadPdfBtn" class="test-btn">${rtl ? '⬇️ تحميل PDF' : '⬇️ Download PDF'}</button>
             <button id="closeTestBtn" class="secondary">${rtl ? 'إغلاق' : 'Close'}</button>
           </div>
@@ -765,12 +998,17 @@
             ${writtenHtml}
           ` : ''}
 
-          <div class="answer-key-page">
+          <div id="answerKeySection" class="answer-key-page" style="display:${includeKey ? 'block' : 'none'};">
             <div class="test-section-title" style="margin-top:0;">${rtl ? 'نموذج الإجابة' : 'Answer Key'}</div>
             ${keyHtml}
           </div>
         </div>
       `;
+
+      const toggleKey = document.getElementById('includeKeyToggle');
+      toggleKey.onchange = () => {
+        document.getElementById('answerKeySection').style.display = toggleKey.checked ? 'block' : 'none';
+      };
 
       const downloadBtn = document.getElementById('downloadPdfBtn');
       downloadBtn.onclick = () => downloadTestAsPdf(downloadBtn);
@@ -788,12 +1026,28 @@
       results.innerHTML = '';
 
       updateStarBadge();
+      updateMasteryBar();
       flashcardModeBtn.className = currentMode === 'flashcards' ? 'active' : 'secondary';
       quizModeBtn.className = currentMode === 'quiz' ? 'active' : 'secondary';
+      examModeBtn.className = currentMode === 'exam' ? 'exam-btn active' : 'exam-btn';
       revisionModeBtn.className = currentMode === 'revision' ? 'active' : 'secondary';
 
+      // Topic / Revision Filter Tabs
       filterTabs.innerHTML = '';
-      if (currentMode !== 'revision') {
+      if (currentMode === 'revision') {
+        const revChoices = [
+          { key: 'starred', label: rtl ? '★ المميزة بنجمة' : '★ Starred' },
+          { key: 'learning', label: rtl ? '✗ قيد المراجعة' : '✗ Still learning' },
+          { key: 'all', label: rtl ? 'الكل' : 'All Cards' }
+        ];
+        revChoices.forEach(ch => {
+          const btn = document.createElement('button');
+          btn.className = 'tab-btn' + (revFilter === ch.key ? ' active' : '');
+          btn.textContent = ch.label;
+          btn.onclick = () => { revFilter = ch.key; revIndex = 0; renderDeck(); };
+          filterTabs.appendChild(btn);
+        });
+      } else {
         const topics = Array.from(new Set(currentDeck.cards.map(c => c.topic).filter(Boolean)));
         if (topics.length > 1) {
           const allBtn = document.createElement('button');
@@ -812,22 +1066,26 @@
         }
       }
 
+      // 3D REVISION MODE (with Filter + Swipe)
       if (currentMode === 'revision') {
         scorePill.style.display = 'none';
-        const starredCards = currentDeck.cards.filter(c => c.starred);
-        if (!starredCards.length) {
+        let revCards = currentDeck.cards;
+        if (revFilter === 'starred') revCards = currentDeck.cards.filter(c => c.starred);
+        else if (revFilter === 'learning') revCards = currentDeck.cards.filter(c => c.status === 'learning');
+
+        if (!revCards.length) {
           status.textContent = '';
           results.innerHTML = `<div class="empty-state">${rtl
-            ? 'لا توجد أسئلة مميزة بنجمة بعد.<br/>اضغط على ★ بجانب أي سؤال لإضافته هنا ومراجعته ببطاقات ثلاثية الأبعاد.'
-            : 'No starred questions yet.<br/>Tap ★ next to any question to pin it here for 3D flashcard revision.'}</div>`;
+            ? 'لا توجد بطاقات في هذا الفلتر بعد.'
+            : 'No cards match this filter yet. Try switching tabs or marking cards with ★ / ✗.'}</div>`;
           return;
         }
 
-        if (revIndex >= starredCards.length) revIndex = 0;
-        const item = starredCards[revIndex];
+        if (revIndex >= revCards.length) revIndex = 0;
+        const item = revCards[revIndex];
         status.textContent = rtl
-          ? `بطاقة المراجعة ${revIndex + 1} من ${starredCards.length} — اضغط على البطاقة لقلبها:`
-          : `Revision card ${revIndex + 1} of ${starredCards.length} — tap card to flip:`;
+          ? `بطاقة المراجعة ${revIndex + 1} من ${revCards.length} — اضغط لقلبها أو اسحب يميناً/يساراً:`
+          : `Card ${revIndex + 1} of ${revCards.length} — tap to flip or swipe left/right:`;
 
         const stage = document.createElement('div');
         stage.className = 'rev-stage';
@@ -837,9 +1095,9 @@
         const front = document.createElement('div');
         front.className = 'rev-face front';
         front.innerHTML = `
-          <div class="rev-label">${rtl ? '★ سؤال للمراجعة' : '★ Focus Question'}</div>
+          <div class="rev-label">${rtl ? 'السؤال' : 'Question'}</div>
           <div class="rev-text">${stripNum(item.question)}</div>
-          <div class="rev-hint">${rtl ? 'اضغط لإظهار الإجابة' : 'Tap to flip for answer'}</div>
+          <div class="rev-hint">${rtl ? 'اضغط لإظهار الإجابة • اسحب للتنقل' : 'Tap to flip • Swipe for next/prev'}</div>
         `;
 
         const back = document.createElement('div');
@@ -853,6 +1111,20 @@
         card3d.appendChild(front);
         card3d.appendChild(back);
         card3d.onclick = () => card3d.classList.toggle('flipped');
+
+        // Swipe Support
+        let touchStartX = 0;
+        stage.addEventListener('touchstart', (e) => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
+        stage.addEventListener('touchend', (e) => {
+          const diff = e.changedTouches[0].screenX - touchStartX;
+          if (Math.abs(diff) > 50) {
+            revIndex = diff < 0
+              ? (revIndex + 1) % revCards.length
+              : (revIndex - 1 + revCards.length) % revCards.length;
+            renderDeck();
+          }
+        }, { passive: true });
+
         stage.appendChild(card3d);
         results.appendChild(stage);
 
@@ -862,19 +1134,16 @@
         const prevBtn = document.createElement('button');
         prevBtn.className = 'secondary';
         prevBtn.textContent = rtl ? '→ السابق' : '← Prev';
-        prevBtn.onclick = () => { revIndex = (revIndex - 1 + starredCards.length) % starredCards.length; renderDeck(); };
+        prevBtn.onclick = () => { revIndex = (revIndex - 1 + revCards.length) % revCards.length; renderDeck(); };
 
-        const unstarBtn = document.createElement('button');
-        unstarBtn.className = 'icon-btn star active';
-        unstarBtn.textContent = rtl ? '★ إزالة من المراجعة' : '★ Remove star';
-        unstarBtn.onclick = () => { item.starred = false; persistCurrentDeck(); renderSavedDecks(); renderDeck(); };
+        const statusWrap = makeStatusActions(item, rtl);
 
         const nextBtn = document.createElement('button');
         nextBtn.textContent = rtl ? 'التالي ←' : 'Next →';
-        nextBtn.onclick = () => { revIndex = (revIndex + 1) % starredCards.length; renderDeck(); };
+        nextBtn.onclick = () => { revIndex = (revIndex + 1) % revCards.length; renderDeck(); };
 
         controls.appendChild(prevBtn);
-        controls.appendChild(unstarBtn);
+        controls.appendChild(statusWrap);
         controls.appendChild(nextBtn);
         results.appendChild(controls);
         return;
@@ -884,13 +1153,100 @@
         ? currentDeck.cards
         : currentDeck.cards.filter(c => c.topic === activeTopic);
 
+      // TIMED MOCK EXAM MODE
+      if (currentMode === 'exam') {
+        scorePill.style.display = 'none';
+        let correctCount = 0;
+        if (examSubmitted) {
+          visibleCards.forEach((c, i) => {
+            if ((examAnswers[i] || '').trim() === c.answer.trim()) correctCount++;
+          });
+          const pct = Math.round((correctCount / visibleCards.length) * 100);
+          const sumDiv = document.createElement('div');
+          sumDiv.className = 'exam-summary';
+          sumDiv.innerHTML = `<strong>${rtl ? 'نتيجة الاختبار التجريبي:' : 'Mock Exam Result:'} ${correctCount} / ${visibleCards.length} (${pct}%)</strong>`;
+          results.appendChild(sumDiv);
+        }
+
+        const bar = document.createElement('div');
+        bar.className = 'exam-bar';
+        bar.innerHTML = `
+          <div>${rtl ? 'الوقت المتبقي:' : 'Time left:'} <span class="exam-timer" id="examTimerDisplay">${formatTime(examSecondsLeft)}</span></div>
+          <div style="display:flex; gap:8px;">
+            ${!examSubmitted
+              ? `<button id="submitExamBtn" class="test-btn small-btn">${rtl ? 'تسليم الاختبار' : 'Submit Exam'}</button>`
+              : `<button id="retakeExamBtn" class="exam-btn small-btn">${rtl ? 'إعادة الاختبار' : 'Retake Exam'}</button>`}
+          </div>
+        `;
+        results.appendChild(bar);
+
+        if (!examSubmitted) {
+          bar.querySelector('#submitExamBtn').onclick = () => {
+            stopExamTimer();
+            examSubmitted = true;
+            visibleCards.forEach((item, idx) => {
+              item.status = (examAnswers[idx] || '').trim() === item.answer.trim() ? 'mastered' : 'learning';
+            });
+            persistCurrentDeck();
+            renderDeck();
+          };
+        } else {
+          bar.querySelector('#retakeExamBtn').onclick = () => startMockExam();
+        }
+
+        visibleCards.forEach((item, idx) => {
+          const card = document.createElement('div');
+          card.className = 'card';
+          card.style.cursor = 'default';
+
+          const header = document.createElement('div');
+          header.className = 'card-header';
+          header.innerHTML = `<div class="header-left"><span class="q-badge">${rtl ? `س${idx + 1}` : `Q${idx + 1}`}</span>${item.topic ? `<span class="topic-tag">${item.topic}</span>` : ''}</div>`;
+          card.appendChild(header);
+
+          const qDiv = document.createElement('div');
+          qDiv.className = 'q';
+          qDiv.textContent = stripNum(item.question);
+          card.appendChild(qDiv);
+
+          const optBox = document.createElement('div');
+          optBox.className = 'options';
+          const opts = examOptionsCache[idx] || (Array.isArray(item.options) && item.options.length ? item.options : [item.answer]);
+
+          opts.forEach(optText => {
+            const btn = document.createElement('button');
+            btn.className = 'opt-btn';
+            btn.textContent = optText;
+            const chosen = examAnswers[idx] === optText;
+            const isRight = optText.trim() === item.answer.trim();
+
+            if (!examSubmitted) {
+              if (chosen) btn.classList.add('selected');
+              btn.onclick = () => {
+                examAnswers[idx] = optText;
+                renderDeck();
+              };
+            } else {
+              if (isRight) btn.classList.add('correct');
+              else if (chosen && !isRight) btn.classList.add('wrong');
+            }
+            optBox.appendChild(btn);
+          });
+
+          card.appendChild(optBox);
+          results.appendChild(card);
+        });
+        return;
+      }
+
+      // FLASHCARDS MODE (with Inline Edit)
       if (currentMode === 'flashcards') {
         scorePill.style.display = 'none';
         status.textContent = rtl ? 'اضغط على أي بطاقة لإظهار الإجابة:' : 'Tap any card to reveal the answer:';
         visibleCards.forEach((item, idx) => {
           const card = document.createElement('div');
           card.className = 'card' + (item.status === 'mastered' ? ' status-mastered' : item.status === 'learning' ? ' status-learning' : '');
-          card.style.animationDelay = `${idx * 0.04}s`;
+          card.style.animationDelay = `${idx * 0.03}s`;
 
           const header = document.createElement('div');
           header.className = 'card-header';
@@ -899,27 +1255,67 @@
           left.innerHTML = `<span class="q-badge">${rtl ? `س${idx + 1}` : `Q${idx + 1}`}</span>${item.topic ? `<span class="topic-tag">${item.topic}</span>` : ''}`;
           header.appendChild(left);
           header.appendChild(makeStatusActions(item, rtl));
-
-          const qDiv = document.createElement('div');
-          qDiv.className = 'q';
-          qDiv.textContent = stripNum(item.question);
-
-          const hintDiv = document.createElement('div');
-          hintDiv.className = 'tap-hint';
-          hintDiv.textContent = rtl ? 'اضغط لإظهار الإجابة' : 'Tap to reveal answer';
-
-          const aDiv = document.createElement('div');
-          aDiv.className = 'a';
-          aDiv.textContent = item.answer;
-
           card.appendChild(header);
-          card.appendChild(qDiv);
-          card.appendChild(hintDiv);
-          card.appendChild(aDiv);
-          card.onclick = () => card.classList.toggle('open');
+
+          if (editingCardRef === item) {
+            card.style.cursor = 'default';
+            const form = document.createElement('div');
+            form.className = 'edit-form';
+            form.innerHTML = `
+              <label>${rtl ? 'الموضوع' : 'Topic'}</label>
+              <input class="ed-topic" value="${(item.topic || '').replace(/"/g, '"')}" />
+              <label>${rtl ? 'السؤال' : 'Question'}</label>
+              <textarea class="ed-q">${item.question || ''}</textarea>
+              <label>${rtl ? 'الإجابة' : 'Answer'}</label>
+              <textarea class="ed-a">${item.answer || ''}</textarea>
+              <div class="edit-actions">
+                <button class="danger small-btn ed-del">${rtl ? 'حذف' : 'Delete'}</button>
+                <button class="secondary small-btn ed-cancel">${rtl ? 'إلغاء' : 'Cancel'}</button>
+                <button class="test-btn small-btn ed-save">${rtl ? 'حفظ' : 'Save'}</button>
+              </div>
+            `;
+            form.querySelector('.ed-cancel').onclick = (e) => { e.stopPropagation(); editingCardRef = null; renderDeck(); };
+            form.querySelector('.ed-del').onclick = (e) => {
+              e.stopPropagation();
+              currentDeck.cards = currentDeck.cards.filter(c => c !== item);
+              editingCardRef = null;
+              persistCurrentDeck();
+              renderSavedDecks();
+              renderDeck();
+            };
+            form.querySelector('.ed-save').onclick = (e) => {
+              e.stopPropagation();
+              item.topic = form.querySelector('.ed-topic').value.trim();
+              item.question = form.querySelector('.ed-q').value.trim();
+              item.answer = form.querySelector('.ed-a').value.trim();
+              editingCardRef = null;
+              persistCurrentDeck();
+              renderDeck();
+            };
+            card.appendChild(form);
+          } else {
+            const qDiv = document.createElement('div');
+            qDiv.className = 'q';
+            qDiv.textContent = stripNum(item.question);
+
+            const hintDiv = document.createElement('div');
+            hintDiv.className = 'tap-hint';
+            hintDiv.textContent = rtl ? 'اضغط لإظهار الإجابة' : 'Tap to reveal answer';
+
+            const aDiv = document.createElement('div');
+            aDiv.className = 'a';
+            aDiv.textContent = item.answer;
+
+            card.appendChild(qDiv);
+            card.appendChild(hintDiv);
+            card.appendChild(aDiv);
+            card.onclick = () => card.classList.toggle('open');
+          }
+
           results.appendChild(card);
         });
       } else {
+        // QUIZ MODE
         quizScore = 0;
         scorePill.style.display = 'inline-block';
         scorePill.textContent = `Score: 0 / ${visibleCards.length}`;
@@ -928,7 +1324,7 @@
         visibleCards.forEach((item, idx) => {
           const card = document.createElement('div');
           card.className = 'card' + (item.status === 'mastered' ? ' status-mastered' : item.status === 'learning' ? ' status-learning' : '');
-          card.style.animationDelay = `${idx * 0.04}s`;
+          card.style.animationDelay = `${idx * 0.03}s`;
           card.style.cursor = 'default';
 
           const header = document.createElement('div');
@@ -970,6 +1366,7 @@
                 });
               }
               persistCurrentDeck();
+              updateMasteryBar();
               scorePill.textContent = `Score: ${quizScore} / ${visibleCards.length}`;
             };
             optBox.appendChild(btn);
@@ -981,9 +1378,10 @@
       }
     }
 
-    flashcardModeBtn.onclick = () => { currentMode = 'flashcards'; renderDeck(); };
-    quizModeBtn.onclick = () => { currentMode = 'quiz'; renderDeck(); };
-    revisionModeBtn.onclick = () => { currentMode = 'revision'; revIndex = 0; renderDeck(); };
+    flashcardModeBtn.onclick = () => { stopExamTimer(); currentMode = 'flashcards'; editingCardRef = null; renderDeck(); };
+    quizModeBtn.onclick = () => { stopExamTimer(); currentMode = 'quiz'; editingCardRef = null; renderDeck(); };
+    examModeBtn.onclick = () => startMockExam();
+    revisionModeBtn.onclick = () => { stopExamTimer(); currentMode = 'revision'; revIndex = 0; editingCardRef = null; renderDeck(); };
     generateTestBtn.onclick = () => buildPrintableTest();
 
     imageInput.addEventListener('change', (e) => {
@@ -1060,3 +1458,4 @@
   </script>
 </body>
 </html>
+
