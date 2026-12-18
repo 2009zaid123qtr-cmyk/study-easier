@@ -6,6 +6,7 @@
   <title>Study Easier</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%236366f1'/%3E%3Cstop offset='100%25' stop-color='%23a855f7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial,sans-serif' font-weight='bold' font-size='28' fill='%23ffffff'%3ESE%3C/text%3E%3Ccircle cx='50' cy='15' r='4' fill='%23fde047'/%3E%3C/svg%3E" />
   <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%236366f1'/%3E%3Cstop offset='100%25' stop-color='%23a855f7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' rx='42' fill='url(%23g)'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial,sans-serif' font-weight='bold' font-size='78' fill='%23ffffff'%3ESE%3C/text%3E%3Ccircle cx='140' cy='42' r='11' fill='%23fde047'/%3E%3C/svg%3E" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
   <style>
     * { box-sizing: border-box; }
     body {
@@ -276,7 +277,7 @@
       display: none;
       background: #ffffff;
       color: #111827;
-      padding: 28px 32px;
+      padding: 24px 28px;
       border-radius: 12px;
       margin-bottom: 20px;
       font-family: Arial, sans-serif;
@@ -292,10 +293,15 @@
       border-bottom: 1px solid #cbd5e1;
     }
     .test-toolbar button { margin-top: 0; }
+    #pdfContent {
+      background: #ffffff;
+      color: #111827;
+      padding: 6px 4px;
+    }
     .test-header {
       border-bottom: 2px solid #111827;
       padding-bottom: 12px;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
     .test-header h2 { margin: 0 0 8px 0; font-size: 22px; color: #0f172a; }
     .test-meta-row {
@@ -314,7 +320,7 @@
       background: #f1f5f9;
       padding: 6px 12px;
       border-left: 4px solid #334155;
-      margin: 20px 0 12px 0;
+      margin: 18px 0 12px 0;
     }
     #testSheet.rtl .test-section-title {
       border-left: none;
@@ -338,77 +344,13 @@
     .write-lines { margin-top: 8px; }
     .write-line { border-bottom: 1px dashed #64748b; height: 26px; width: 100%; }
     .answer-key-page {
-      margin-top: 28px;
+      margin-top: 24px;
       padding-top: 16px;
       border-top: 2px solid #0f172a;
       page-break-before: always;
       break-before: page;
     }
     .key-item { font-size: 13px; line-height: 1.55; margin-bottom: 8px; white-space: pre-line; color: #1e293b; }
-
-    /* Repeating PDF watermark & footer (direct children of <body>) */
-    .pdf-watermark {
-      display: none;
-      position: fixed;
-      inset: 0;
-      width: 100vw;
-      height: 100vh;
-      align-items: center;
-      justify-content: center;
-      pointer-events: none;
-      z-index: 9999;
-    }
-    .pdf-watermark span {
-      transform: rotate(-30deg);
-      font-size: 56px;
-      font-weight: bold;
-      letter-spacing: 0.14em;
-      color: rgba(15, 23, 42, 0.08);
-      white-space: nowrap;
-    }
-
-    .pdf-footer {
-      display: none;
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      text-align: center;
-      font-size: 11px;
-      color: #64748b;
-      padding: 6px 0;
-      border-top: 1px solid #cbd5e1;
-      background: #ffffff;
-    }
-
-    @media print {
-      @page {
-        margin: 14mm 12mm 16mm 12mm;
-      }
-      body {
-        background: #ffffff !important;
-        color: #111827 !important;
-        max-width: 100% !important;
-        padding: 0 !important;
-        margin: 0 !important;
-      }
-      .bg-orb, h1, .upload-box, .timer-box, #status, #studyPanel, #savedPanel, .test-toolbar {
-        display: none !important;
-      }
-      #testSheet {
-        display: block !important;
-        padding: 0 0 28px 0 !important;
-        border-radius: 0 !important;
-        box-shadow: none !important;
-        margin: 0 !important;
-      }
-      .pdf-watermark {
-        display: flex !important;
-      }
-      .pdf-footer {
-        display: block !important;
-      }
-    }
 
     @media (max-width: 600px) {
       .q { font-size: 15px; line-height: 1.65; }
@@ -484,10 +426,6 @@
     <h3 style="margin:0 0 6px 0; color:#a78bfa;">Saved Decks</h3>
     <div class="deck-list" id="deckList"></div>
   </div>
-
-  <!-- Watermark & Footer directly inside <body> so they repeat on every printed page -->
-  <div class="pdf-watermark"><span>STUDY EASIER</span></div>
-  <div class="pdf-footer">© 2026 Study Easier • All rights reserved</div>
 
   <script>
     const imageInput = document.getElementById('imageInput');
@@ -678,6 +616,64 @@
       return wrap;
     }
 
+    async function downloadTestAsPdf(btn) {
+      const pdfElement = document.getElementById('pdfContent');
+      if (!pdfElement) return;
+      const originalText = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = 'Generating PDF...';
+
+      const safeTitle = (currentDeck?.title || 'Study_Easier_Test').replace(/[^a-zA-Z0-9\u0600-\u06FF_-]+/g, '_');
+
+      const opt = {
+        margin: [14, 12, 16, 12],
+        filename: `${safeTitle}.pdf`,
+        image: { type: 'jpeg', quality: 0.98 },
+        html2canvas: { scale: 2, useCORS: true, backgroundColor: '#ffffff' },
+        jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
+        pagebreak: { mode: ['avoid-all', 'css', 'legacy'] }
+      };
+
+      try {
+        const worker = html2pdf().set(opt).from(pdfElement).toPdf();
+        const pdf = await worker.get('pdf');
+        const totalPages = pdf.internal.getNumberOfPages();
+        const pageWidth = pdf.internal.pageSize.getWidth();
+        const pageHeight = pdf.internal.pageSize.getHeight();
+
+        for (let i = 1; i <= totalPages; i++) {
+          pdf.setPage(i);
+
+          // Centered angled watermark on every single page
+          pdf.setTextColor(215, 220, 228);
+          pdf.setFont('helvetica', 'bold');
+          pdf.setFontSize(46);
+          pdf.text('STUDY EASIER', pageWidth / 2, pageHeight / 2, {
+            align: 'center',
+            baseline: 'middle',
+            angle: 35
+          });
+
+          // Footer on every single page
+          pdf.setDrawColor(203, 213, 225);
+          pdf.line(12, pageHeight - 12, pageWidth - 12, pageHeight - 12);
+          pdf.setTextColor(100, 116, 139);
+          pdf.setFont('helvetica', 'normal');
+          pdf.setFontSize(9);
+          pdf.text('© 2026 Study Easier  •  All rights reserved', pageWidth / 2, pageHeight - 7, {
+            align: 'center'
+          });
+        }
+
+        pdf.save(`${safeTitle}.pdf`);
+      } catch (err) {
+        alert('Could not generate PDF: ' + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = originalText;
+      }
+    }
+
     function buildPrintableTest() {
       if (!currentDeck || !currentDeck.cards.length) return;
       const rtl = currentDeck.language === 'ar' || isArabic(currentDeck.title);
@@ -732,37 +728,40 @@
 
       testSheet.innerHTML = `
         <div class="test-toolbar">
-          <strong style="color:#0f172a;">${rtl ? 'معاينة الاختبار للطباعة / PDF' : 'Printable Test Preview'}</strong>
+          <strong style="color:#0f172a;">${rtl ? 'معاينة الاختبار للتحميل (PDF)' : 'Test PDF Preview'}</strong>
           <div style="display:flex; gap:8px;">
-            <button id="printPdfBtn" class="test-btn">${rtl ? 'حفظ كـ PDF / طباعة' : 'Save as PDF / Print'}</button>
+            <button id="downloadPdfBtn" class="test-btn">${rtl ? '⬇️ تحميل PDF' : '⬇️ Download PDF'}</button>
             <button id="closeTestBtn" class="secondary">${rtl ? 'إغلاق' : 'Close'}</button>
           </div>
         </div>
 
-        <div class="test-header">
-          <h2>${currentDeck.title}</h2>
-          <div class="test-meta-row">
-            <span><strong>${rtl ? 'الاسم:' : 'Name:'}</strong> _______________________</span>
-            <span><strong>${rtl ? 'التاريخ:' : 'Date:'}</strong> ${new Date().toLocaleDateString()}</span>
-            <span><strong>${rtl ? 'الدرجة:' : 'Score:'}</strong> ______ / ${cards.length}</span>
+        <div id="pdfContent" class="${rtl ? 'rtl' : 'ltr'}">
+          <div class="test-header">
+            <h2>${currentDeck.title}</h2>
+            <div class="test-meta-row">
+              <span><strong>${rtl ? 'الاسم:' : 'Name:'}</strong> _______________________</span>
+              <span><strong>${rtl ? 'التاريخ:' : 'Date:'}</strong> ${new Date().toLocaleDateString()}</span>
+              <span><strong>${rtl ? 'الدرجة:' : 'Score:'}</strong> ______ / ${cards.length}</span>
+            </div>
           </div>
-        </div>
 
-        <div class="test-section-title">${rtl ? 'القسم الأول: اختر الإجابة الصحيحة' : 'Part 1: Multiple Choice'}</div>
-        ${mcqHtml}
+          <div class="test-section-title">${rtl ? 'القسم الأول: اختر الإجابة الصحيحة' : 'Part 1: Multiple Choice'}</div>
+          ${mcqHtml}
 
-        ${writtenCards.length ? `
-          <div class="test-section-title">${rtl ? 'القسم الثاني: الأسئلة المقالية / الكتابية' : 'Part 2: Written Questions'}</div>
-          ${writtenHtml}
-        ` : ''}
+          ${writtenCards.length ? `
+            <div class="test-section-title">${rtl ? 'القسم الثاني: الأسئلة المقالية / الكتابية' : 'Part 2: Written Questions'}</div>
+            ${writtenHtml}
+          ` : ''}
 
-        <div class="answer-key-page">
-          <div class="test-section-title" style="margin-top:0;">${rtl ? 'نموذج الإجابة' : 'Answer Key'}</div>
-          ${keyHtml}
+          <div class="answer-key-page">
+            <div class="test-section-title" style="margin-top:0;">${rtl ? 'نموذج الإجابة' : 'Answer Key'}</div>
+            ${keyHtml}
+          </div>
         </div>
       `;
 
-      document.getElementById('printPdfBtn').onclick = () => window.print();
+      const downloadBtn = document.getElementById('downloadPdfBtn');
+      downloadBtn.onclick = () => downloadTestAsPdf(downloadBtn);
       document.getElementById('closeTestBtn').onclick = () => { testSheet.style.display = 'none'; };
       testSheet.scrollIntoView({ behavior: 'smooth' });
     }
