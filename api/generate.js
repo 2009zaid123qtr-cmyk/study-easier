@@ -35,7 +35,7 @@ Return ONLY a valid JSON object (no markdown fences, no extra text) in this exac
 }
 Include 6 cards. For each card's "options" array, include 4 plausible choices in the same language, with exactly ONE matching the "answer" verbatim.`;
 
-    const models = ['gemini-4-hydrogen', 'gemini-2.5-flash', 'gemini-2.0-flash'];
+    const models = ['gemini-4-hydrogen', 'gemini-3.8-flash', 'gemini-2.5-flash'];
     let lastError = 'All models are currently busy. Please try again in a moment.';
 
     for (const model of models) {
