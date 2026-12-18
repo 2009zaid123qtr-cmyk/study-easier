@@ -18,11 +18,13 @@ export default async function handler(req, res) {
       ? 'STRICT VERBATIM RULE: Copy definitions, terms, facts, and answers word-for-word from the image with ZERO altered words, letters, or punctuation marks.'
       : 'Keep every definition accurate, direct, and styled like an official school revision/exam card.';
 
-    const prompt = `Analyze this study image carefully and turn it into exam-style revision flashcards (like structured Arabic/Biology/IT study decks).
+    const prompt = `Analyze this study image carefully from top to bottom—including headings, paragraphs, bullet points, tables, diagrams, side notes, captions, and highlighted boxes—and turn it into exam-style revision flashcards (like structured Arabic/Biology/IT study decks).
 Detect the primary language ("ar" for Arabic or "en" for English).
 ${wordingRule}
 
 Rules for formulating questions:
+- CRITICAL: Do NOT summarize, do NOT sample, and do NOT stop at 6 cards. Extract EVERY SINGLE distinct, testable question and answer that can be formed from this page so 100% of the content is covered.
+- If a paragraph or box contains multiple separate facts, create separate cards for each distinct testable point.
 - Write clear, direct, numbered-exam-style questions (e.g., Define / State / Explain / Mention / What is / علل / عرّف / ما المقصود بـ / اذكر).
 - Assign each card a short 1-3 word "topic" tag (e.g., "Definitions", "Process", "التعريفات", "المقارنات") so cards can be filtered by tab.
 - Preserve line breaks inside multi-point answers using "\\n".
@@ -40,7 +42,7 @@ Return ONLY a valid JSON object (no markdown fences, no extra text) in this exac
     }
   ]
 }
-Include 6 cards. In "options", provide 4 plausible choices in the same language, with exactly ONE matching the "answer" verbatim.`;
+Include ALL possible cards from the page. In "options", provide 4 plausible choices in the same language, with exactly ONE matching the "answer" verbatim.`;
 
     const models = ['gemini-4-hydrogen', 'gemini-3.8-flash', 'gemini-2.5-flash'];
     let lastError = 'All models are currently busy. Please try again in a moment.';
@@ -64,7 +66,12 @@ Include 6 cards. In "options", provide 4 plausible choices in the same language,
                   }
                 ]
               }
-            ]
+            ],
+            generationConfig: {
+              temperature: 0.2,
+              maxOutputTokens: 8192,
+              responseMimeType: 'application/json'
+            }
           })
         }
       );
